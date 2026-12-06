@@ -28,9 +28,9 @@ class OwlTrainingViewer:
         self.process: subprocess.Popen | None = None
 
         self.model_var = tk.StringVar()
-        self.speed_var = tk.DoubleVar(value=0.08)
-        self.gait_frequency_var = tk.DoubleVar(value=1.2)
-        self.step_length_var = tk.DoubleVar(value=0.12)
+        self.speed_var = tk.DoubleVar(value=0.045)
+        self.gait_frequency_var = tk.DoubleVar(value=0.70)
+        self.step_length_var = tk.DoubleVar(value=6.5)
         self.slow_mo_var = tk.DoubleVar(value=1.0)
         self.status_var = tk.StringVar(value="Готово к запуску")
         self._build_ui()
@@ -48,7 +48,7 @@ class OwlTrainingViewer:
         ).pack(anchor="w")
         ttk.Label(
             outer,
-            text="Четырёхпалые совиные лапы. Эталон: движение вперёд, перенос лапы по дуге и горизонтальная постановка всех пальцев одновременно. Выберите PPO-модель и запустите MuJoCo.",
+            text="Четырёхпалые совиные лапы. Походка строится на чередующихся шагах-выпадах: одна лапа выносится вперёд, противоположная уходит назад, корпус слегка приседает. Для физического просмотра корпус не перемещается программно.",
             wraplength=560
         ).pack(anchor="w", pady=(5, 16))
 
@@ -86,7 +86,7 @@ class OwlTrainingViewer:
             foreground="#666666"
         ).pack(anchor="w", pady=(3, 0))
 
-        reference_box = ttk.LabelFrame(outer, text="Эталонная походка — вперёд, полная стопа (без PPO)", padding=12)
+        reference_box = ttk.LabelFrame(outer, text="Физическая пошаговая ходьба (без PPO)", padding=12)
         reference_box.pack(fill="x", pady=(0, 10))
         ref_row = ttk.Frame(reference_box)
         ref_row.pack(fill="x")
@@ -102,12 +102,12 @@ class OwlTrainingViewer:
         ttk.Spinbox(ref_row2, from_=1, to=5, increment=0.5, width=6,
                     textvariable=self.slow_mo_var).pack(side="left", padx=4)
         self.reference_button = ttk.Button(
-            reference_box, text="Просмотр эталонной походки",
+            reference_box, text="Запустить пошаговую ходьбу",
             command=self.start_reference_preview
         )
         self.reference_button.pack(anchor="w", pady=(10, 0))
         ttk.Label(reference_box,
-                  text="Откроется MuJoCo: стопа поднимается, выносится вперёд и опускается горизонтально всей контактной поверхностью. PPO-модель не нужна.",
+                  text="Небольшой выпад на каждом шаге: передняя лапа идёт вперёд, противоположная — назад; корпус слегка приседает. Бокового движения нет, корпус не перемещается программно.",
                   foreground="#555555", wraplength=540).pack(anchor="w", pady=(5, 0))
 
         controls = ttk.Frame(outer)
@@ -147,13 +147,9 @@ class OwlTrainingViewer:
                 models.append(candidate)
             except (OSError, zipfile.BadZipFile, RuntimeError):
                 continue
-        # Prefer the new reference-gait policy. Its observation space (41 values)
-        # differs from legacy policies (31 values), so do not mix them in one list.
-        reference_models = [p for p in models if p.stem.startswith("owl_bird_flat_")]
-        if not reference_models:
-            reference_models = [p for p in models if p.stem.startswith("owl_bird_ref_")]
-        if reference_models:
-            models = reference_models
+        # Only checkpoints trained with the fixed-track, no-lateral gait are compatible.
+        reference_models = [p for p in models if p.stem.startswith("owl_bird_fixed_track_")]
+        models = reference_models
         models.sort(key=lambda p: checkpoint_steps(p) or -1)
         labels = [p.name for p in models]
         self.model_combo["values"] = labels
@@ -163,7 +159,7 @@ class OwlTrainingViewer:
             self.update_model_info()
         else:
             self.model_var.set("")
-            self.model_info.config(text="В папке runs пока нет файлов моделей *.zip")
+            self.model_info.config(text="Нет совместимых моделей fixed-track. Сначала запустите train.py")
         self._set_running(self.process is not None and self.process.poll() is None)
 
     def selected_model(self) -> Path | None:
@@ -238,7 +234,7 @@ class OwlTrainingViewer:
             if os.name == "nt":
                 kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
             self.process = subprocess.Popen(command, **kwargs)
-            self.status_var.set("Запущен просмотр эталонной походки (без PPO)")
+            self.status_var.set("Запущена физическая пошаговая ходьба (без PPO)")
             self._set_running(True)
         except Exception as exc:
             self.process = None

@@ -4,7 +4,7 @@ import gymnasium as gym
 import mujoco
 import numpy as np
 
-from gait_reference import DEFAULT_POSE, STANCE_FRACTION, reference_pose
+from gait_reference import DEFAULT_POSE, INITIAL_GAIT_PHASE, STANCE_FRACTION, reference_pose
 
 MODEL_PATH = Path(__file__).parent / "owl_biped.xml"
 
@@ -12,17 +12,17 @@ DECIMATION = 4                      # 0.005 s * 4 = 50 Hz, same as PCA9685
 MAX_EPISODE_STEPS = 1600            # 32 s; longer continuous gait sequences
 ACTION_SCALE = 0.5                  # rad around the default pose
 ACTION_SMOOTHING = 0.6              # EMA factor, imitates servo lag
-COMMAND_RANGE = (0.04, 0.22)        # m/s; encourage longer strides
-STANDING_PROBABILITY = 0.2
+COMMAND_RANGE = (0.02, 0.075)        # m/s; encourage longer strides
+STANDING_PROBABILITY = 0.10
 MIN_AIR_TIME = 0.18                 # s; discourage tiny shuffling steps
 FALL_GRAVITY_Z = -0.5               # torso tilted more than ~60 deg
-PUSH_INTERVAL_STEPS = 100
-PUSH_FORCE = 0.8                    # N
-OBS_SIZE = 41                 # base state + gait phase (2) + reference pose (8)
+PUSH_INTERVAL_STEPS = 180
+PUSH_FORCE = 0.10                    # N
+OBS_SIZE = 52                 # 10 joints + body/contact feedback + gait reference
 
 
 class OwlBipedEnv(gym.Env):
-    def __init__(self, randomize=True, gait_frequency=1.2, max_step_length=0.12):
+    def __init__(self, randomize=True, gait_frequency=1.0, max_step_length=0.08):
         self.model = mujoco.MjModel.from_xml_path(str(MODEL_PATH))
         self.data = mujoco.MjData(self.model)
         self.randomize = randomize
@@ -35,7 +35,7 @@ class OwlBipedEnv(gym.Env):
         self.action_space = gym.spaces.Box(-1.0, 1.0, (self.model.nu,), np.float32)
 
         self.joint_ids = [self.model.joint(f"{side}_{part}").id
-                          for side in ("l", "r") for part in ("turn", "hip", "shin", "tarsus")]
+                          for side in ("l", "r") for part in ("turn", "abduct", "hip", "shin", "tarsus")]
         self.qpos_ids = self.model.jnt_qposadr[self.joint_ids]
         self.qvel_ids = self.model.jnt_dofadr[self.joint_ids]
         # A foot is in contact if any of its four toes touches the floor.
@@ -70,7 +70,9 @@ class OwlBipedEnv(gym.Env):
         return self._observe(), {}
 
     def step(self, action):
-        action = np.clip(action, -1.0, 1.0)
+        action = np.clip(action, -1.0, 1.0).copy()
+        # Locked joints: yaw and lateral abduction are not part of the gait.
+        action[[0, 1, 5, 6]] = 0.0
         self._apply_action(action)
         self._maybe_push()
         for _ in range(DECIMATION):
@@ -86,10 +88,15 @@ class OwlBipedEnv(gym.Env):
         return self._observe(), reward, terminated, truncated, {}
 
     def _apply_action(self, action):
+        # The policy cannot move the feet sideways or rotate them in yaw.
+        # Only sagittal-plane hip, knee and ankle motion remains learnable.
+        action = np.asarray(action, dtype=np.float32).copy()
+        action[[0, 1, 5, 6]] = 0.0
         applied = self.delayed_action if self.use_delay else action
         self.delayed_action = action
         self.filtered_action += ACTION_SMOOTHING * (applied - self.filtered_action)
         target = DEFAULT_POSE + ACTION_SCALE * self.filtered_action
+        target[[0, 1, 5, 6]] = 0.0
         self.data.ctrl[:] = np.clip(target, self.joint_low, self.joint_high)
 
     def _observe(self):
@@ -106,6 +113,8 @@ class OwlBipedEnv(gym.Env):
             [self.command],
             phase,
             reference_pose - DEFAULT_POSE,
+            [self.data.sensor("vel").data[1]],
+            self._foot_contacts().astype(np.float32),
         ])
         return obs.astype(np.float32)
 
@@ -119,23 +128,27 @@ class OwlBipedEnv(gym.Env):
 
         velocity_error = (body_velocity[0] - self.command) ** 2 + body_velocity[1] ** 2
         height_error = (self.data.qpos[2] - self.target_height) ** 2
-        tilt = gravity[0] ** 2 + gravity[1] ** 2
+        pitch_tilt = gravity[0] ** 2
+        roll_tilt = gravity[1] ** 2
+        lateral_speed = body_velocity[1]
 
         reward = 1.0 * np.exp(-velocity_error / 0.0025)
         reward += 0.2 * np.exp(-yaw_rate ** 2 / 0.25)
-        reward += 0.5 * np.exp(-4.0 * tilt)
+        # Roll is weighted more strongly: lateral collapse is the current failure mode.
+        reward += 1.2 * np.exp(-14.0 * roll_tilt - 10.0 * pitch_tilt)
+        reward -= 0.8 * lateral_speed ** 2
         reward += 0.2
         reward += 1.2 * self._air_time_reward(contacts)
         # Reference-motion imitation: PPO tracks a deterministic alternating bird gait.
         reference_pose = self._reference_joint_pose()
         reference_error = joint_pos - reference_pose
-        reference_weights = np.array([0.3, 1.0, 1.0, 0.8] * 2)
+        reference_weights = np.array([0.3, 1.2, 1.0, 1.0, 0.8] * 2)
         weighted_error = np.mean(reference_weights * reference_error ** 2)
         reward += 1.5 * np.exp(-weighted_error / 0.12)
         reward += 0.30 * self._phase_contact_reward(contacts)
         # Reward forward progress while retaining a strong velocity-tracking objective.
         reward += 0.25 * np.clip(body_velocity[0], 0.0, 0.25) / 0.25
-        reward -= 20.0 * height_error
+        reward -= 35.0 * height_error
         reward -= 0.05 * np.sum((action - self.last_action) ** 2)
         reward -= 0.02 * np.sum(np.abs(torque * joint_vel))
         reward -= 0.05 * np.sum((joint_pos - DEFAULT_POSE) ** 2)
@@ -144,7 +157,7 @@ class OwlBipedEnv(gym.Env):
     def _gait_phase(self, side_index):
         # Left and right feet are half a cycle out of phase: L -> R -> L.
         side_offset = 0.0 if side_index == 0 else np.pi
-        return (2.0 * np.pi * self.gait_frequency * self.gait_time + side_offset) % (2.0 * np.pi)
+        return (INITIAL_GAIT_PHASE + 2.0 * np.pi * self.gait_frequency * self.gait_time + side_offset) % (2.0 * np.pi)
 
     def _gait_phase_features(self):
         phase = self._gait_phase(0)
@@ -216,15 +229,15 @@ class OwlBipedEnv(gym.Env):
         self.model.actuator_biasprm[:, 1] = -self._base_gain
         if not self.randomize:
             return
-        self.model.geom_friction[:, 0] *= self.np_random.uniform(0.6, 1.4)
-        self.model.body_mass[:] *= self.np_random.uniform(0.85, 1.15)
-        gain_scale = self.np_random.uniform(0.7, 1.2, self.model.nu)
+        self.model.geom_friction[:, 0] *= self.np_random.uniform(0.8, 1.2)
+        self.model.body_mass[:] *= self.np_random.uniform(0.95, 1.05)
+        gain_scale = self.np_random.uniform(0.85, 1.15, self.model.nu)
         self.model.actuator_gainprm[:, 0] = self._base_gain * gain_scale
         self.model.actuator_biasprm[:, 1] = -self._base_gain * gain_scale
 
     def _place_robot(self):
         mujoco.mj_resetData(self.model, self.data)
-        noise = self.np_random.uniform(-0.05, 0.05, len(DEFAULT_POSE)) if self.randomize else 0.0
+        noise = self.np_random.uniform(-0.02, 0.02, len(DEFAULT_POSE)) if self.randomize else 0.0
         self.data.qpos[self.qpos_ids] = DEFAULT_POSE + noise
         self.data.qpos[2] = 0.3
         self.data.qpos[3:7] = [1.0, 0.0, 0.0, 0.0]

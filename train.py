@@ -17,16 +17,16 @@ def parse_args():
     parser.add_argument("--steps", type=int, default=8_000_000)
     parser.add_argument("--envs", type=int, default=8)
     parser.add_argument("--resume", type=str, default=None)
-    parser.add_argument("--gait-frequency", type=float, default=1.2,
+    parser.add_argument("--gait-frequency", type=float, default=1.0,
                         help="Частота полного цикла одной лапы, Гц")
-    parser.add_argument("--step-length", type=float, default=0.12,
+    parser.add_argument("--step-length", type=float, default=0.08,
                         help="Максимальная длина переноса лапы, м")
     return parser.parse_args()
 
 
 def build_model(env, resume):
     if resume:
-        print("ВНИМАНИЕ: продолжайте только с контрольной точки, созданной для flat-foot forward reference модели (obs=41).")
+        print("ВНИМАНИЕ: используйте только checkpoint новой модели с 10 приводами и obs=52; старые модели несовместимы.")
         return PPO.load(resume, env=env)
     return PPO(
         "MlpPolicy", env,
@@ -48,9 +48,9 @@ def main():
     )
     model = build_model(env, args.resume)
     checkpoint = CheckpointCallback(save_freq=max(200_000 // args.envs, 1),
-                                    save_path=str(RUNS_DIR), name_prefix="owl_bird_flat")
+                                    save_path=str(RUNS_DIR), name_prefix="owl_bird_fixed_track")
     model.learn(total_timesteps=args.steps, callback=checkpoint)
-    model.save(str(RUNS_DIR / "owl_bird_flat_reference_final"))
+    model.save(str(RUNS_DIR / "owl_bird_fixed_track_reference_final"))
 
 
 if __name__ == "__main__":

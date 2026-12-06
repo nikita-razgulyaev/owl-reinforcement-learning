@@ -1,93 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
 <mujoco model="owl_biped">
-  <compiler angle="radian" autolimits="true"/>
-  <option timestep="0.005" integrator="implicitfast"/>
+  <compiler angle="radian" autolimits="true" />
+  <option timestep="0.005" integrator="implicitfast" />
 
   <default>
-    <joint type="hinge" damping="0.015" armature="0.002" frictionloss="0.004"/>
-    <position kp="2.0" kv="0.03" forcerange="-0.15 0.15"/>
-    <geom contype="0" conaffinity="0" rgba="0.65 0.5 0.35 1"/>
+    <joint type="hinge" damping="0.04" armature="0.004" frictionloss="0.008" />
+    <position kp="18.0" kv="0.35" forcerange="-2.0 2.0" />
+    <geom contype="0" conaffinity="0" rgba="0.65 0.5 0.35 1" />
     <default class="solid">
-      <geom contype="2" conaffinity="0" friction="1.0 0.005 0.0001"/>
+      <geom contype="2" conaffinity="0" friction="1.0 0.005 0.0001" />
     </default>
   </default>
 
   <worldbody>
-    <geom name="floor" type="plane" size="5 5 0.1" contype="1" conaffinity="2"
-          friction="1.0 0.005 0.0001" rgba="0.85 0.85 0.8 1"/>
+    <geom name="floor" type="plane" size="5 5 0.1" contype="1" conaffinity="2" friction="1.0 0.005 0.0001" rgba="0.85 0.85 0.8 1" />
 
     <body name="pelvis" pos="0 0 0.3">
-      <freejoint name="root"/>
-      <site name="imu" pos="0 0 0"/>
-      <geom name="pelvis_box" class="solid" type="box" size="0.045 0.055 0.03" mass="0.10"/>
-      <geom name="torso_box" class="solid" type="box" size="0.05 0.055 0.06" pos="0 0 0.09" mass="0.25"/>
+      <freejoint name="root" />
+      <site name="imu" pos="0 0 0" />
+      <geom name="pelvis_box" class="solid" type="box" size="0.045 0.055 0.03" mass="0.10" />
+      
+      <geom name="torso_box" class="solid" type="box" size="0.05 0.055 0.05" pos="0 0 0.075" mass="0.25" />
 
-      <body name="l_turn" pos="0 0.035 -0.03">
-        <joint name="l_turn" axis="0 0 1" range="-0.5 0.5"/>
-        <geom type="sphere" size="0.012" mass="0.015"/>
-        <body name="l_thigh">
-          <joint name="l_hip" axis="0 1 0" range="-1.2 1.2"/>
-          <geom type="capsule" fromto="0 0 0 0 0 -0.06" size="0.01" mass="0.03"/>
+      <body name="l_turn" pos="0 0.045 -0.03">
+        <joint name="l_turn" axis="0 0 1" range="-0.5 0.5" />
+        <geom type="sphere" size="0.012" mass="0.015" />
+        <body name="l_abduct">
+          <joint name="l_abduct" axis="1 0 0" range="-0.55 0.55" />
+          
+          <geom name="l_abduct_link" type="sphere" size="0.008" mass="0.005" contype="0" conaffinity="0" />
+          <body name="l_thigh">
+          <joint name="l_hip" axis="0 1 0" range="-1.2 1.2" />
+          <geom type="capsule" fromto="0 0 0 0 0 -0.06" size="0.01" mass="0.03" />
           <body name="l_shin" pos="0 0 -0.06">
-            <joint name="l_shin" axis="0 1 0" range="-0.2 2.0"/>
-            <geom type="capsule" fromto="0 0 0 0 0 -0.08" size="0.009" mass="0.03"/>
+            <joint name="l_shin" axis="0 1 0" range="-0.2 2.0" />
+            <geom type="capsule" fromto="0 0 0 0 0 -0.08" size="0.009" mass="0.03" />
             <body name="l_tarsus" pos="0 0 -0.08">
-              <joint name="l_tarsus" axis="0 1 0" range="-1.5 1.0"/>
-              <geom type="capsule" fromto="0 0 0 0 0 -0.07" size="0.008" mass="0.02"/>
-              <!-- Three forward toes, splayed like an owl's foot. -->
-              <geom name="l_toe_front_outer" class="solid" type="capsule" fromto="0.005 0.000 -0.075 0.085 0.035 -0.075" size="0.008" mass="0.006"/>
-              <geom name="l_toe_front_middle" class="solid" type="capsule" fromto="0.005 0.000 -0.075 0.095 0.000 -0.075" size="0.008" mass="0.006"/>
-              <geom name="l_toe_front_inner" class="solid" type="capsule" fromto="0.005 0.000 -0.075 0.085 -0.035 -0.075" size="0.008" mass="0.006"/>
-              <!-- Reversible fourth toe points backwards. -->
-              <geom name="l_toe_rear" class="solid" type="capsule" fromto="0.005 0.000 -0.075 -0.050 0.000 -0.075" size="0.008" mass="0.006"/>
-              <geom name="l_claw_outer" class="solid" type="capsule" fromto="0.078 0.035 -0.075 0.096 0.039 -0.078" size="0.003" mass="0.001"/>
-              <geom name="l_claw_middle" class="solid" type="capsule" fromto="0.088 0.000 -0.075 0.108 0.000 -0.078" size="0.003" mass="0.001"/>
-              <geom name="l_claw_inner" class="solid" type="capsule" fromto="0.078 -0.035 -0.075 0.096 -0.039 -0.078" size="0.003" mass="0.001"/>
-              <geom name="l_claw_rear" class="solid" type="capsule" fromto="-0.043 0.000 -0.075 -0.061 0.000 -0.078" size="0.003" mass="0.001"/>
+              <joint name="l_tarsus" axis="0 1 0" range="-1.5 1.0" />
+              <geom type="capsule" fromto="0 0 0 0 0 -0.07" size="0.008" mass="0.02" />
+              
+              <geom name="l_toe_front_outer" class="solid" type="capsule" fromto="0.005000 0.000000 -0.075000 0.076317 0.056238 -0.075000" size="0.008" mass="0.006" />
+              <geom name="l_toe_front_middle" class="solid" type="capsule" fromto="0.005000 0.000000 -0.075000 0.093632 0.015629 -0.075000" size="0.008" mass="0.006" />
+              <geom name="l_toe_front_inner" class="solid" type="capsule" fromto="0.005000 0.000000 -0.075000 0.091251 -0.028455 -0.075000" size="0.008" mass="0.006" />
+              
+              <geom name="l_toe_rear" class="solid" type="capsule" fromto="0.005 0.000 -0.075 -0.050 0.000 -0.075" size="0.008" mass="0.006" />
+              <geom name="l_claw_outer" class="solid" type="capsule" fromto="0.069424 0.055023 -0.075000 0.086109 0.064058 -0.078000" size="0.003" mass="0.001" />
+              <geom name="l_claw_middle" class="solid" type="capsule" fromto="0.086739 0.014413 -0.075000 0.106436 0.017886 -0.078000" size="0.003" mass="0.001" />
+              <geom name="l_claw_inner" class="solid" type="capsule" fromto="0.084358 -0.029670 -0.075000 0.103126 -0.032453 -0.078000" size="0.003" mass="0.001" />
+              <geom name="l_claw_rear" class="solid" type="capsule" fromto="-0.043 0.000 -0.075 -0.061 0.000 -0.078" size="0.003" mass="0.001" />
             </body>
+          </body>
           </body>
         </body>
       </body>
 
-      <body name="r_turn" pos="0 -0.035 -0.03">
-        <joint name="r_turn" axis="0 0 1" range="-0.5 0.5"/>
-        <geom type="sphere" size="0.012" mass="0.015"/>
-        <body name="r_thigh">
-          <joint name="r_hip" axis="0 1 0" range="-1.2 1.2"/>
-          <geom type="capsule" fromto="0 0 0 0 0 -0.06" size="0.01" mass="0.03"/>
+      <body name="r_turn" pos="0 -0.045 -0.03">
+        <joint name="r_turn" axis="0 0 1" range="-0.5 0.5" />
+        <geom type="sphere" size="0.012" mass="0.015" />
+        <body name="r_abduct">
+          <joint name="r_abduct" axis="1 0 0" range="-0.55 0.55" />
+          
+          <geom name="r_abduct_link" type="sphere" size="0.008" mass="0.005" contype="0" conaffinity="0" />
+          <body name="r_thigh">
+          <joint name="r_hip" axis="0 1 0" range="-1.2 1.2" />
+          <geom type="capsule" fromto="0 0 0 0 0 -0.06" size="0.01" mass="0.03" />
           <body name="r_shin" pos="0 0 -0.06">
-            <joint name="r_shin" axis="0 1 0" range="-0.2 2.0"/>
-            <geom type="capsule" fromto="0 0 0 0 0 -0.08" size="0.009" mass="0.03"/>
+            <joint name="r_shin" axis="0 1 0" range="-0.2 2.0" />
+            <geom type="capsule" fromto="0 0 0 0 0 -0.08" size="0.009" mass="0.03" />
             <body name="r_tarsus" pos="0 0 -0.08">
-              <joint name="r_tarsus" axis="0 1 0" range="-1.5 1.0"/>
-              <geom type="capsule" fromto="0 0 0 0 0 -0.07" size="0.008" mass="0.02"/>
-              <geom name="r_toe_front_outer" class="solid" type="capsule" fromto="0.005 0.000 -0.075 0.085 0.035 -0.075" size="0.008" mass="0.006"/>
-              <geom name="r_toe_front_middle" class="solid" type="capsule" fromto="0.005 0.000 -0.075 0.095 0.000 -0.075" size="0.008" mass="0.006"/>
-              <geom name="r_toe_front_inner" class="solid" type="capsule" fromto="0.005 0.000 -0.075 0.085 -0.035 -0.075" size="0.008" mass="0.006"/>
-              <geom name="r_toe_rear" class="solid" type="capsule" fromto="0.005 0.000 -0.075 -0.050 0.000 -0.075" size="0.008" mass="0.006"/>
-              <geom name="r_claw_outer" class="solid" type="capsule" fromto="0.078 0.035 -0.075 0.096 0.039 -0.078" size="0.003" mass="0.001"/>
-              <geom name="r_claw_middle" class="solid" type="capsule" fromto="0.088 0.000 -0.075 0.108 0.000 -0.078" size="0.003" mass="0.001"/>
-              <geom name="r_claw_inner" class="solid" type="capsule" fromto="0.078 -0.035 -0.075 0.096 -0.039 -0.078" size="0.003" mass="0.001"/>
-              <geom name="r_claw_rear" class="solid" type="capsule" fromto="-0.043 0.000 -0.075 -0.061 0.000 -0.078" size="0.003" mass="0.001"/>
+              <joint name="r_tarsus" axis="0 1 0" range="-1.5 1.0" />
+              <geom type="capsule" fromto="0 0 0 0 0 -0.07" size="0.008" mass="0.02" />
+              
+              <geom name="r_toe_front_outer" class="solid" type="capsule" fromto="0.005000 0.000000 -0.075000 0.091251 0.028455 -0.075000" size="0.008" mass="0.006" />
+              <geom name="r_toe_front_middle" class="solid" type="capsule" fromto="0.005000 0.000000 -0.075000 0.093632 -0.015629 -0.075000" size="0.008" mass="0.006" />
+              <geom name="r_toe_front_inner" class="solid" type="capsule" fromto="0.005000 0.000000 -0.075000 0.076317 -0.056238 -0.075000" size="0.008" mass="0.006" />
+              <geom name="r_toe_rear" class="solid" type="capsule" fromto="0.005 0.000 -0.075 -0.050 0.000 -0.075" size="0.008" mass="0.006" />
+              <geom name="r_claw_outer" class="solid" type="capsule" fromto="0.084358 0.029670 -0.075000 0.103126 0.032453 -0.078000" size="0.003" mass="0.001" />
+              <geom name="r_claw_middle" class="solid" type="capsule" fromto="0.086739 -0.014413 -0.075000 0.106436 -0.017886 -0.078000" size="0.003" mass="0.001" />
+              <geom name="r_claw_inner" class="solid" type="capsule" fromto="0.069424 -0.055023 -0.075000 0.086109 -0.064058 -0.078000" size="0.003" mass="0.001" />
+              <geom name="r_claw_rear" class="solid" type="capsule" fromto="-0.043 0.000 -0.075 -0.061 0.000 -0.078" size="0.003" mass="0.001" />
             </body>
           </body>
+          </body>
+          </body>
         </body>
-      </body>
     </body>
   </worldbody>
 
   <actuator>
-    <position name="l_turn" joint="l_turn"/>
-    <position name="l_hip" joint="l_hip"/>
-    <position name="l_shin" joint="l_shin"/>
-    <position name="l_tarsus" joint="l_tarsus"/>
-    <position name="r_turn" joint="r_turn"/>
-    <position name="r_hip" joint="r_hip"/>
-    <position name="r_shin" joint="r_shin"/>
-    <position name="r_tarsus" joint="r_tarsus"/>
+    <position name="l_turn" joint="l_turn" />
+    <position name="l_abduct" joint="l_abduct" />
+    <position name="l_hip" joint="l_hip" />
+    <position name="l_shin" joint="l_shin" />
+    <position name="l_tarsus" joint="l_tarsus" />
+    <position name="r_turn" joint="r_turn" />
+    <position name="r_abduct" joint="r_abduct" />
+    <position name="r_hip" joint="r_hip" />
+    <position name="r_shin" joint="r_shin" />
+    <position name="r_tarsus" joint="r_tarsus" />
   </actuator>
 
   <sensor>
-    <gyro name="gyro" site="imu"/>
-    <velocimeter name="vel" site="imu"/>
+    <gyro name="gyro" site="imu" />
+    <velocimeter name="vel" site="imu" />
   </sensor>
 </mujoco>
