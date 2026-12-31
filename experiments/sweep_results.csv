@@ -1,0 +1,5 @@
+﻿command_m_s,steps_completed,fall_step,max_tilt_deg,max_abs_roll_deg,max_abs_pitch_deg,max_abs_lateral_speed_m_s,peak_forward_speed_m_s,forward_displacement_m,lateral_displacement_m
+0.02,62,62,60.144,9.351,60.032,0.20694,1.2458,0.28858,0.06254
+0.05,62,62,60.144,9.351,60.032,0.20694,1.2458,0.28858,0.06254
+0.075,62,62,60.144,9.351,60.032,0.20694,1.2458,0.28858,0.06254
+0.08,62,62,60.144,9.351,60.032,0.20694,1.2458,0.28858,0.06254

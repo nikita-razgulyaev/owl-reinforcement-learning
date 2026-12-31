@@ -1,0 +1,446 @@
+{
+  "checkpoint": "runs/owl_bird_fixed_track_2000000_steps.zip",
+  "command_m_s": 0.08,
+  "reset_command_m_s": 0.08,
+  "gait_frequency_hz": 1.0,
+  "requested_cycles": 8.0,
+  "requested_steps": 400,
+  "recorded_steps": 62,
+  "recorded_duration_s": 1.24,
+  "control_dt_s": 0.02,
+  "control_frequency_hz": 50.0,
+  "action_scale_rad": 0.5,
+  "action_smoothing_ema": 0.6,
+  "initial_observation_mode": "refresh",
+  "initial_observation_max_abs_difference_reset_vs_refreshed": 0.0,
+  "initial_observation_different_components": [],
+  "observation_size": 52,
+  "observation_names": [
+    "gravity_body_x",
+    "gravity_body_y",
+    "gravity_body_z",
+    "gyro_x_rad_s",
+    "gyro_y_rad_s",
+    "gyro_z_rad_s",
+    "joint_pos_delta_L_turn_rad",
+    "joint_pos_delta_L_abduct_rad",
+    "joint_pos_delta_L_hip_rad",
+    "joint_pos_delta_L_shin_rad",
+    "joint_pos_delta_L_tarsus_rad",
+    "joint_pos_delta_R_turn_rad",
+    "joint_pos_delta_R_abduct_rad",
+    "joint_pos_delta_R_hip_rad",
+    "joint_pos_delta_R_shin_rad",
+    "joint_pos_delta_R_tarsus_rad",
+    "joint_vel_scaled_L_turn",
+    "joint_vel_scaled_L_abduct",
+    "joint_vel_scaled_L_hip",
+    "joint_vel_scaled_L_shin",
+    "joint_vel_scaled_L_tarsus",
+    "joint_vel_scaled_R_turn",
+    "joint_vel_scaled_R_abduct",
+    "joint_vel_scaled_R_hip",
+    "joint_vel_scaled_R_shin",
+    "joint_vel_scaled_R_tarsus",
+    "last_action_L_turn",
+    "last_action_L_abduct",
+    "last_action_L_hip",
+    "last_action_L_shin",
+    "last_action_L_tarsus",
+    "last_action_R_turn",
+    "last_action_R_abduct",
+    "last_action_R_hip",
+    "last_action_R_shin",
+    "last_action_R_tarsus",
+    "command_m_s",
+    "gait_phase_sin",
+    "gait_phase_cos",
+    "reference_delta_L_turn_rad",
+    "reference_delta_L_abduct_rad",
+    "reference_delta_L_hip_rad",
+    "reference_delta_L_shin_rad",
+    "reference_delta_L_tarsus_rad",
+    "reference_delta_R_turn_rad",
+    "reference_delta_R_abduct_rad",
+    "reference_delta_R_hip_rad",
+    "reference_delta_R_shin_rad",
+    "reference_delta_R_tarsus_rad",
+    "lateral_velocity_m_s",
+    "left_foot_contact",
+    "right_foot_contact"
+  ],
+  "action_size": 10,
+  "action_indices_locked": [
+    0,
+    1,
+    5,
+    6
+  ],
+  "active_joint_action_indices": [
+    2,
+    3,
+    4,
+    7,
+    8,
+    9
+  ],
+  "action_to_servo": {
+    "2": 7,
+    "3": 8,
+    "4": 9,
+    "7": 11,
+    "8": 12,
+    "9": 13
+  },
+  "servo_direction_sign": {
+    "7": -1,
+    "8": -1,
+    "9": 1,
+    "11": 1,
+    "12": 1,
+    "13": -1
+  },
+  "servo_conversion_coefficient_K": null,
+  "stop_reason": "simulation_fall",
+  "first_action_saturation": {
+    "step": 0,
+    "time_s": 0.02,
+    "indices": [
+      1,
+      3,
+      4,
+      8,
+      9
+    ]
+  },
+  "first_balance_warning_10deg": {
+    "step": 28,
+    "time_s": 0.58,
+    "tilt_deg": 10.723870937411766
+  },
+  "first_balance_critical_30deg": {
+    "step": 53,
+    "time_s": 1.08,
+    "tilt_deg": 31.78754656755031
+  },
+  "events": [
+    {
+      "type": "first_action_saturation",
+      "step": 0,
+      "time_s": 0.02,
+      "indices": [
+        1,
+        3,
+        4,
+        8,
+        9
+      ]
+    },
+    {
+      "type": "balance_warning_10deg",
+      "step": 28,
+      "time_s": 0.58,
+      "tilt_deg": 10.723870937411766
+    },
+    {
+      "type": "balance_critical_30deg",
+      "step": 53,
+      "time_s": 1.08,
+      "tilt_deg": 31.78754656755031
+    },
+    {
+      "type": "fall",
+      "step": 61,
+      "time_s": 1.24,
+      "tilt_deg": 60.14352780946175,
+      "pelvis_z_m": 0.1294710052052498
+    }
+  ],
+  "joint_statistics": {
+    "L_turn": {
+      "raw_action": {
+        "min": -1.0,
+        "max": -0.592988908290863,
+        "mean": -0.9393771704166166
+      },
+      "filtered_action": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "target_rad": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "actual_rad": {
+        "min": -0.004316095524615755,
+        "max": 0.005629139585604986,
+        "mean": 0.0002741172588650905
+      },
+      "actual_delta_default_deg": {
+        "min": -0.24729405753578568,
+        "max": 0.3225259405451869,
+        "mean": 0.01570576202466473
+      },
+      "raw_saturation_fraction": 0.6290322580645161
+    },
+    "L_abduct": {
+      "raw_action": {
+        "min": -1.0,
+        "max": 0.21424415707588196,
+        "mean": -0.9264967686706974
+      },
+      "filtered_action": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "target_rad": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "actual_rad": {
+        "min": -0.01119791793991832,
+        "max": 0.015172682221364853,
+        "mean": 1.0801512313072133e-05
+      },
+      "actual_delta_default_deg": {
+        "min": -0.6415934372911491,
+        "max": 0.8693306551773847,
+        "mean": 0.0006188810678976223
+      },
+      "raw_saturation_fraction": 0.7580645161290323
+    },
+    "L_hip": {
+      "raw_action": {
+        "min": -0.15296608209609985,
+        "max": 1.0,
+        "mean": 0.34141369632655577
+      },
+      "filtered_action": {
+        "min": -0.09177964925765991,
+        "max": 0.698181905521053,
+        "mean": 0.33390636400912516
+      },
+      "target_rad": {
+        "min": -0.44588982462883,
+        "max": -0.05090904723947354,
+        "mean": -0.2330468179954375
+      },
+      "actual_rad": {
+        "min": -0.4188001613134279,
+        "max": -0.11129233565146901,
+        "mean": -0.23743800975734802
+      },
+      "actual_delta_default_deg": {
+        "min": -1.0771698974245438,
+        "max": 16.54173068025041,
+        "mean": 9.314115950150828
+      },
+      "raw_saturation_fraction": 0.03225806451612903
+    },
+    "L_shin": {
+      "raw_action": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "filtered_action": {
+        "min": 0.6,
+        "max": 1.0,
+        "mean": 0.9892473118279569
+      },
+      "target_rad": {
+        "min": 1.1,
+        "max": 1.3,
+        "mean": 1.2946236559139783
+      },
+      "actual_rad": {
+        "min": 0.9124246677810599,
+        "max": 1.3195480543350946,
+        "mean": 1.2896823678559655
+      },
+      "actual_delta_default_deg": {
+        "min": 6.441458977015136,
+        "max": 29.76791076763449,
+        "mean": 28.056732980119452
+      },
+      "raw_saturation_fraction": 1.0
+    },
+    "L_tarsus": {
+      "raw_action": {
+        "min": -1.0,
+        "max": 0.6475966572761536,
+        "mean": -0.9304286001190063
+      },
+      "filtered_action": {
+        "min": -0.9999999999999997,
+        "max": 0.12714426577354976,
+        "mean": -0.9317957427617327
+      },
+      "target_rad": {
+        "min": -0.8999999999999999,
+        "max": -0.33642786711322514,
+        "mean": -0.8658978713808663
+      },
+      "actual_rad": {
+        "min": -0.9292080155702874,
+        "max": -0.5064974232947674,
+        "mean": -0.8801588440760281
+      },
+      "actual_delta_default_deg": {
+        "min": -30.321385776671026,
+        "max": -6.101852883808391,
+        "mean": -27.51107526143658
+      },
+      "raw_saturation_fraction": 0.8870967741935484
+    },
+    "R_turn": {
+      "raw_action": {
+        "min": -1.0,
+        "max": 0.5664429068565369,
+        "mean": -0.46098383738388937
+      },
+      "filtered_action": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "target_rad": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "actual_rad": {
+        "min": -0.0068356210762409615,
+        "max": 0.004938933232019402,
+        "mean": -0.000611326471212575
+      },
+      "actual_delta_default_deg": {
+        "min": -0.3916522380192806,
+        "max": 0.2829800294916187,
+        "mean": -0.03502642670510637
+      },
+      "raw_saturation_fraction": 0.03225806451612903
+    },
+    "R_abduct": {
+      "raw_action": {
+        "min": -1.0,
+        "max": -0.3465064465999603,
+        "mean": -0.9240634422148427
+      },
+      "filtered_action": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "target_rad": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "actual_rad": {
+        "min": -0.015307352167754956,
+        "max": 0.013312958246394222,
+        "mean": -0.0013620907027852985
+      },
+      "actual_delta_default_deg": {
+        "min": -0.8770466747327906,
+        "max": 0.7627763203522745,
+        "mean": -0.0780420485836058
+      },
+      "raw_saturation_fraction": 0.6612903225806451
+    },
+    "R_hip": {
+      "raw_action": {
+        "min": -0.3436231017112732,
+        "max": 1.0,
+        "mean": 0.1236009998547454
+      },
+      "filtered_action": {
+        "min": -0.2939978755733267,
+        "max": 0.8283521388880468,
+        "mean": 0.1195688869703042
+      },
+      "target_rad": {
+        "min": -0.5469989377866633,
+        "max": 0.014176069444023387,
+        "mean": -0.34021555651484786
+      },
+      "actual_rad": {
+        "min": -0.5049519383312702,
+        "max": -0.06897559454435521,
+        "mean": -0.34244320364796677
+      },
+      "actual_delta_default_deg": {
+        "min": -6.013303118099067,
+        "max": 18.966301348435792,
+        "mean": 3.297761513265479
+      },
+      "raw_saturation_fraction": 0.016129032258064516
+    },
+    "R_shin": {
+      "raw_action": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "filtered_action": {
+        "min": 0.6,
+        "max": 1.0,
+        "mean": 0.9892473118279569
+      },
+      "target_rad": {
+        "min": 1.1,
+        "max": 1.3,
+        "mean": 1.2946236559139783
+      },
+      "actual_rad": {
+        "min": 0.901137529509985,
+        "max": 1.3254579273184421,
+        "mean": 1.2904846729886772
+      },
+      "actual_delta_default_deg": {
+        "min": 5.794753591301958,
+        "max": 30.106521547038696,
+        "mean": 28.102701678105536
+      },
+      "raw_saturation_fraction": 1.0
+    },
+    "R_tarsus": {
+      "raw_action": {
+        "min": -1.0,
+        "max": 0.775244951248169,
+        "mean": -0.8726181558543636
+      },
+      "filtered_action": {
+        "min": -1.0,
+        "max": 0.4015757876725006,
+        "mean": -0.8763690212989523
+      },
+      "target_rad": {
+        "min": -0.9,
+        "max": -0.19921210616374974,
+        "mean": -0.8381845106494763
+      },
+      "actual_rad": {
+        "min": -0.9236577567084207,
+        "max": -0.2633062306054206,
+        "mean": -0.8463334121936613
+      },
+      "actual_delta_default_deg": {
+        "min": -30.003379368680974,
+        "max": 7.831976072043944,
+        "mean": -25.573020774369706
+      },
+      "raw_saturation_fraction": 0.8709677419354839
+    }
+  },
+  "files": {
+    "csv": "diagnostics_v2\\ppo_rollout_v2.csv",
+    "summary_json": "diagnostics_v2\\ppo_rollout_summary_v2.json"
+  },
+  "safety_note": "Simulation diagnostics only. No physical servo command was sent. Servo K coefficients are not yet measured; K1 preview columns are not approved servo targets."
+}

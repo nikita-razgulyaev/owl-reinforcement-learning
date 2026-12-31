@@ -1,0 +1,7 @@
+﻿joint,ppo_action_index,servo_id,neutral_command_deg,measured_neutral_deg,direction_sign,degrees_per_mujoco_rad,safe_min_deg,safe_max_deg,notes
+L_hip,2,7,,,,,,,
+L_shin,3,8,,,,,,,
+L_tarsus,4,9,,,,,,,
+R_hip,7,11,,,,,,,
+R_shin,8,12,,,,,,,
+R_tarsus,9,13,,,,,,,

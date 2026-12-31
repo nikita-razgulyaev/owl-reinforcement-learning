@@ -1,0 +1,78 @@
+{
+  "audit": "read-only checkpoint provenance inspection",
+  "policy_loaded_or_executed": false,
+  "checkpoints": [
+    {
+      "file": "owl_bird_fixed_track_200000_steps.zip",
+      "present": true,
+      "sha256": "38959e4b49a5fcdf7fc560364d238ec60cd2e4892ed44b39612fd542a9d7a4a9",
+      "stable_baselines3_version": "2.9.2",
+      "system_info": "- OS: Windows-10-10.0.26300-SP0 10.0.26300\n- Python: 3.11.9\n- Stable-Baselines3: 2.9.2\n- PyTorch: 2.15.0+cpu\n- GPU Enabled: False\n- Numpy: 2.4.6\n- Cloudpickle: 3.1.3\n- Gymnasium: 1.4.0\n",
+      "num_timesteps": 200000,
+      "total_timesteps_target": 2000000,
+      "observation_shape": [
+        52
+      ],
+      "action_shape": [
+        10
+      ],
+      "action_low": "[-1. -1. -1. -1. -1. -1. -1. -1. -1. -1.]",
+      "action_high": "[1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]",
+      "policy_kwargs": {
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "env_serialized_in_checkpoint": false,
+      "archive_members": [
+        "_stable_baselines3_version",
+        "data",
+        "policy.optimizer.pth",
+        "policy.pth",
+        "pytorch_variables.pth",
+        "system_info.txt"
+      ]
+    },
+    {
+      "file": "owl_bird_fixed_track_2000000_steps.zip",
+      "present": true,
+      "sha256": "0e2b242c6c9eb09c5b87c98997d1b2df6df325b9509041cdb32bead92b5007af",
+      "stable_baselines3_version": "2.9.2",
+      "system_info": "- OS: Windows-10-10.0.26300-SP0 10.0.26300\n- Python: 3.11.9\n- Stable-Baselines3: 2.9.2\n- PyTorch: 2.15.0+cpu\n- GPU Enabled: False\n- Numpy: 2.4.6\n- Cloudpickle: 3.1.3\n- Gymnasium: 1.4.0\n",
+      "num_timesteps": 2000000,
+      "total_timesteps_target": 2000000,
+      "observation_shape": [
+        52
+      ],
+      "action_shape": [
+        10
+      ],
+      "action_low": "[-1. -1. -1. -1. -1. -1. -1. -1. -1. -1.]",
+      "action_high": "[1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]",
+      "policy_kwargs": {
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "env_serialized_in_checkpoint": false,
+      "archive_members": [
+        "_stable_baselines3_version",
+        "data",
+        "policy.optimizer.pth",
+        "policy.pth",
+        "pytorch_variables.pth",
+        "system_info.txt"
+      ]
+    }
+  ],
+  "current_source_sha256": {
+    "owl_env.py": "4f1118890a0a35e38abf7b326c067308e950cabdb8994f68594b108a41a08596",
+    "gait_reference.py": "c17a5483749df976e7a0069849df2e98f60c93a51bdc0b4c195c8af135199ec4",
+    "owl_biped.xml": "36f7c130937d24a04308dd17ee02519794e5543a21e5054024217d990c74aa66",
+    "train.py": "3789dafb690bdc195018e489896f9bb47841b8ba4c3325cc44668c0827ae9c40"
+  },
+  "git_metadata_present": false,
+  "conclusion": "Checkpoint archives record SB3/runtime metadata, observation/action spaces and timestep counters, but do not serialize the training environment or source revision/hash. Current source hashes therefore cannot prove which exact owl_env.py/gait_reference.py/owl_biped.xml produced the policy."
+}

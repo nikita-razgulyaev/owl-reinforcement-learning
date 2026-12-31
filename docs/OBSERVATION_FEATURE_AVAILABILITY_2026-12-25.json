@@ -1,0 +1,477 @@
+{
+  "date": "2026-12-25",
+  "observation_size": 52,
+  "control_frequency_hz": 50,
+  "feature_availability": [
+    {
+      "index": 0,
+      "name": "gravity_body_x",
+      "simulation_source": "R_pelvis.T @ [0,0,-1] in MuJoCo",
+      "physical_candidate": "MPU6050 normalized accelerometer vector (`gravity_body`)",
+      "physical_status": "provisional; not validated as gravity vector",
+      "physical_rate": "~10 Hz",
+      "blocker": "Axis mounting, sign, bias and dynamic acceleration must be bench-validated; sample is stale between updates."
+    },
+    {
+      "index": 1,
+      "name": "gravity_body_y",
+      "simulation_source": "R_pelvis.T @ [0,0,-1] in MuJoCo",
+      "physical_candidate": "MPU6050 normalized accelerometer vector (`gravity_body`)",
+      "physical_status": "provisional; not validated as gravity vector",
+      "physical_rate": "~10 Hz",
+      "blocker": "Axis mounting, sign, bias and dynamic acceleration must be bench-validated; sample is stale between updates."
+    },
+    {
+      "index": 2,
+      "name": "gravity_body_z",
+      "simulation_source": "R_pelvis.T @ [0,0,-1] in MuJoCo",
+      "physical_candidate": "MPU6050 normalized accelerometer vector (`gravity_body`)",
+      "physical_status": "provisional; not validated as gravity vector",
+      "physical_rate": "~10 Hz",
+      "blocker": "Axis mounting, sign, bias and dynamic acceleration must be bench-validated; sample is stale between updates."
+    },
+    {
+      "index": 3,
+      "name": "gyro_x_rad_s",
+      "simulation_source": "MuJoCo gyro sensor at pelvis IMU site",
+      "physical_candidate": "MPU6050 `gyro_rad_s`",
+      "physical_status": "available as raw gyro telemetry; frame/bias unverified",
+      "physical_rate": "~10 Hz",
+      "blocker": "Calibrate bias, axis orientation and timestamp/freshness; PPO expects 50 Hz observations."
+    },
+    {
+      "index": 4,
+      "name": "gyro_y_rad_s",
+      "simulation_source": "MuJoCo gyro sensor at pelvis IMU site",
+      "physical_candidate": "MPU6050 `gyro_rad_s`",
+      "physical_status": "available as raw gyro telemetry; frame/bias unverified",
+      "physical_rate": "~10 Hz",
+      "blocker": "Calibrate bias, axis orientation and timestamp/freshness; PPO expects 50 Hz observations."
+    },
+    {
+      "index": 5,
+      "name": "gyro_z_rad_s",
+      "simulation_source": "MuJoCo gyro sensor at pelvis IMU site",
+      "physical_candidate": "MPU6050 `gyro_rad_s`",
+      "physical_status": "available as raw gyro telemetry; frame/bias unverified",
+      "physical_rate": "~10 Hz",
+      "blocker": "Calibrate bias, axis orientation and timestamp/freshness; PPO expects 50 Hz observations."
+    },
+    {
+      "index": 6,
+      "name": "joint_pos_delta_l_turn_rad",
+      "simulation_source": "MuJoCo qpos[joints] - DEFAULT_POSE",
+      "physical_candidate": "No independent joint angle sensors in supplied firmware; server command angles are not measurement",
+      "physical_status": "unavailable as measurement",
+      "physical_rate": "none",
+      "blocker": "Do not substitute command/device_state values for actual joint position without a separately approved proxy contract."
+    },
+    {
+      "index": 7,
+      "name": "joint_pos_delta_l_abduct_rad",
+      "simulation_source": "MuJoCo qpos[joints] - DEFAULT_POSE",
+      "physical_candidate": "No independent joint angle sensors in supplied firmware; server command angles are not measurement",
+      "physical_status": "unavailable as measurement",
+      "physical_rate": "none",
+      "blocker": "Do not substitute command/device_state values for actual joint position without a separately approved proxy contract."
+    },
+    {
+      "index": 8,
+      "name": "joint_pos_delta_l_hip_rad",
+      "simulation_source": "MuJoCo qpos[joints] - DEFAULT_POSE",
+      "physical_candidate": "No independent joint angle sensors in supplied firmware; server command angles are not measurement",
+      "physical_status": "unavailable as measurement",
+      "physical_rate": "none",
+      "blocker": "Do not substitute command/device_state values for actual joint position without a separately approved proxy contract."
+    },
+    {
+      "index": 9,
+      "name": "joint_pos_delta_l_shin_rad",
+      "simulation_source": "MuJoCo qpos[joints] - DEFAULT_POSE",
+      "physical_candidate": "No independent joint angle sensors in supplied firmware; server command angles are not measurement",
+      "physical_status": "unavailable as measurement",
+      "physical_rate": "none",
+      "blocker": "Do not substitute command/device_state values for actual joint position without a separately approved proxy contract."
+    },
+    {
+      "index": 10,
+      "name": "joint_pos_delta_l_tarsus_rad",
+      "simulation_source": "MuJoCo qpos[joints] - DEFAULT_POSE",
+      "physical_candidate": "No independent joint angle sensors in supplied firmware; server command angles are not measurement",
+      "physical_status": "unavailable as measurement",
+      "physical_rate": "none",
+      "blocker": "Do not substitute command/device_state values for actual joint position without a separately approved proxy contract."
+    },
+    {
+      "index": 11,
+      "name": "joint_pos_delta_r_turn_rad",
+      "simulation_source": "MuJoCo qpos[joints] - DEFAULT_POSE",
+      "physical_candidate": "No independent joint angle sensors in supplied firmware; server command angles are not measurement",
+      "physical_status": "unavailable as measurement",
+      "physical_rate": "none",
+      "blocker": "Do not substitute command/device_state values for actual joint position without a separately approved proxy contract."
+    },
+    {
+      "index": 12,
+      "name": "joint_pos_delta_r_abduct_rad",
+      "simulation_source": "MuJoCo qpos[joints] - DEFAULT_POSE",
+      "physical_candidate": "No independent joint angle sensors in supplied firmware; server command angles are not measurement",
+      "physical_status": "unavailable as measurement",
+      "physical_rate": "none",
+      "blocker": "Do not substitute command/device_state values for actual joint position without a separately approved proxy contract."
+    },
+    {
+      "index": 13,
+      "name": "joint_pos_delta_r_hip_rad",
+      "simulation_source": "MuJoCo qpos[joints] - DEFAULT_POSE",
+      "physical_candidate": "No independent joint angle sensors in supplied firmware; server command angles are not measurement",
+      "physical_status": "unavailable as measurement",
+      "physical_rate": "none",
+      "blocker": "Do not substitute command/device_state values for actual joint position without a separately approved proxy contract."
+    },
+    {
+      "index": 14,
+      "name": "joint_pos_delta_r_shin_rad",
+      "simulation_source": "MuJoCo qpos[joints] - DEFAULT_POSE",
+      "physical_candidate": "No independent joint angle sensors in supplied firmware; server command angles are not measurement",
+      "physical_status": "unavailable as measurement",
+      "physical_rate": "none",
+      "blocker": "Do not substitute command/device_state values for actual joint position without a separately approved proxy contract."
+    },
+    {
+      "index": 15,
+      "name": "joint_pos_delta_r_tarsus_rad",
+      "simulation_source": "MuJoCo qpos[joints] - DEFAULT_POSE",
+      "physical_candidate": "No independent joint angle sensors in supplied firmware; server command angles are not measurement",
+      "physical_status": "unavailable as measurement",
+      "physical_rate": "none",
+      "blocker": "Do not substitute command/device_state values for actual joint position without a separately approved proxy contract."
+    },
+    {
+      "index": 16,
+      "name": "joint_vel_scaled_l_turn",
+      "simulation_source": "MuJoCo qvel[joints] * 0.1",
+      "physical_candidate": "No independent joint velocity sensors",
+      "physical_status": "unavailable",
+      "physical_rate": "none",
+      "blocker": "Derivative of command angle is not physical joint velocity under load; do not fabricate."
+    },
+    {
+      "index": 17,
+      "name": "joint_vel_scaled_l_abduct",
+      "simulation_source": "MuJoCo qvel[joints] * 0.1",
+      "physical_candidate": "No independent joint velocity sensors",
+      "physical_status": "unavailable",
+      "physical_rate": "none",
+      "blocker": "Derivative of command angle is not physical joint velocity under load; do not fabricate."
+    },
+    {
+      "index": 18,
+      "name": "joint_vel_scaled_l_hip",
+      "simulation_source": "MuJoCo qvel[joints] * 0.1",
+      "physical_candidate": "No independent joint velocity sensors",
+      "physical_status": "unavailable",
+      "physical_rate": "none",
+      "blocker": "Derivative of command angle is not physical joint velocity under load; do not fabricate."
+    },
+    {
+      "index": 19,
+      "name": "joint_vel_scaled_l_shin",
+      "simulation_source": "MuJoCo qvel[joints] * 0.1",
+      "physical_candidate": "No independent joint velocity sensors",
+      "physical_status": "unavailable",
+      "physical_rate": "none",
+      "blocker": "Derivative of command angle is not physical joint velocity under load; do not fabricate."
+    },
+    {
+      "index": 20,
+      "name": "joint_vel_scaled_l_tarsus",
+      "simulation_source": "MuJoCo qvel[joints] * 0.1",
+      "physical_candidate": "No independent joint velocity sensors",
+      "physical_status": "unavailable",
+      "physical_rate": "none",
+      "blocker": "Derivative of command angle is not physical joint velocity under load; do not fabricate."
+    },
+    {
+      "index": 21,
+      "name": "joint_vel_scaled_r_turn",
+      "simulation_source": "MuJoCo qvel[joints] * 0.1",
+      "physical_candidate": "No independent joint velocity sensors",
+      "physical_status": "unavailable",
+      "physical_rate": "none",
+      "blocker": "Derivative of command angle is not physical joint velocity under load; do not fabricate."
+    },
+    {
+      "index": 22,
+      "name": "joint_vel_scaled_r_abduct",
+      "simulation_source": "MuJoCo qvel[joints] * 0.1",
+      "physical_candidate": "No independent joint velocity sensors",
+      "physical_status": "unavailable",
+      "physical_rate": "none",
+      "blocker": "Derivative of command angle is not physical joint velocity under load; do not fabricate."
+    },
+    {
+      "index": 23,
+      "name": "joint_vel_scaled_r_hip",
+      "simulation_source": "MuJoCo qvel[joints] * 0.1",
+      "physical_candidate": "No independent joint velocity sensors",
+      "physical_status": "unavailable",
+      "physical_rate": "none",
+      "blocker": "Derivative of command angle is not physical joint velocity under load; do not fabricate."
+    },
+    {
+      "index": 24,
+      "name": "joint_vel_scaled_r_shin",
+      "simulation_source": "MuJoCo qvel[joints] * 0.1",
+      "physical_candidate": "No independent joint velocity sensors",
+      "physical_status": "unavailable",
+      "physical_rate": "none",
+      "blocker": "Derivative of command angle is not physical joint velocity under load; do not fabricate."
+    },
+    {
+      "index": 25,
+      "name": "joint_vel_scaled_r_tarsus",
+      "simulation_source": "MuJoCo qvel[joints] * 0.1",
+      "physical_candidate": "No independent joint velocity sensors",
+      "physical_status": "unavailable",
+      "physical_rate": "none",
+      "blocker": "Derivative of command angle is not physical joint velocity under load; do not fabricate."
+    },
+    {
+      "index": 26,
+      "name": "last_action_l_turn",
+      "simulation_source": "Previous clipped policy action; locked channels set to zero",
+      "physical_candidate": "Future inference adapter internal state",
+      "physical_status": "not currently implemented; internally derivable after adapter starts",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Must preserve exact action order, clipping and reset semantics from checkpoint-compatible policy."
+    },
+    {
+      "index": 27,
+      "name": "last_action_l_abduct",
+      "simulation_source": "Previous clipped policy action; locked channels set to zero",
+      "physical_candidate": "Future inference adapter internal state",
+      "physical_status": "not currently implemented; internally derivable after adapter starts",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Must preserve exact action order, clipping and reset semantics from checkpoint-compatible policy."
+    },
+    {
+      "index": 28,
+      "name": "last_action_l_hip",
+      "simulation_source": "Previous clipped policy action; locked channels set to zero",
+      "physical_candidate": "Future inference adapter internal state",
+      "physical_status": "not currently implemented; internally derivable after adapter starts",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Must preserve exact action order, clipping and reset semantics from checkpoint-compatible policy."
+    },
+    {
+      "index": 29,
+      "name": "last_action_l_shin",
+      "simulation_source": "Previous clipped policy action; locked channels set to zero",
+      "physical_candidate": "Future inference adapter internal state",
+      "physical_status": "not currently implemented; internally derivable after adapter starts",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Must preserve exact action order, clipping and reset semantics from checkpoint-compatible policy."
+    },
+    {
+      "index": 30,
+      "name": "last_action_l_tarsus",
+      "simulation_source": "Previous clipped policy action; locked channels set to zero",
+      "physical_candidate": "Future inference adapter internal state",
+      "physical_status": "not currently implemented; internally derivable after adapter starts",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Must preserve exact action order, clipping and reset semantics from checkpoint-compatible policy."
+    },
+    {
+      "index": 31,
+      "name": "last_action_r_turn",
+      "simulation_source": "Previous clipped policy action; locked channels set to zero",
+      "physical_candidate": "Future inference adapter internal state",
+      "physical_status": "not currently implemented; internally derivable after adapter starts",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Must preserve exact action order, clipping and reset semantics from checkpoint-compatible policy."
+    },
+    {
+      "index": 32,
+      "name": "last_action_r_abduct",
+      "simulation_source": "Previous clipped policy action; locked channels set to zero",
+      "physical_candidate": "Future inference adapter internal state",
+      "physical_status": "not currently implemented; internally derivable after adapter starts",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Must preserve exact action order, clipping and reset semantics from checkpoint-compatible policy."
+    },
+    {
+      "index": 33,
+      "name": "last_action_r_hip",
+      "simulation_source": "Previous clipped policy action; locked channels set to zero",
+      "physical_candidate": "Future inference adapter internal state",
+      "physical_status": "not currently implemented; internally derivable after adapter starts",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Must preserve exact action order, clipping and reset semantics from checkpoint-compatible policy."
+    },
+    {
+      "index": 34,
+      "name": "last_action_r_shin",
+      "simulation_source": "Previous clipped policy action; locked channels set to zero",
+      "physical_candidate": "Future inference adapter internal state",
+      "physical_status": "not currently implemented; internally derivable after adapter starts",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Must preserve exact action order, clipping and reset semantics from checkpoint-compatible policy."
+    },
+    {
+      "index": 35,
+      "name": "last_action_r_tarsus",
+      "simulation_source": "Previous clipped policy action; locked channels set to zero",
+      "physical_candidate": "Future inference adapter internal state",
+      "physical_status": "not currently implemented; internally derivable after adapter starts",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Must preserve exact action order, clipping and reset semantics from checkpoint-compatible policy."
+    },
+    {
+      "index": 36,
+      "name": "command_m_s",
+      "simulation_source": "Environment command sampled from configured command range",
+      "physical_candidate": "Future server-side locomotion command or fixed validated command",
+      "physical_status": "not wired to RL in supplied server patch",
+      "physical_rate": "on command change / adapter tick",
+      "blocker": "Command source, allowed range and start/stop lifecycle must be specified."
+    },
+    {
+      "index": 37,
+      "name": "gait_phase_sin",
+      "simulation_source": "sin/cos of left gait phase from gait_time, INITIAL_GAIT_PHASE and gait_frequency",
+      "physical_candidate": "Future adapter clock/state",
+      "physical_status": "internally derivable but not implemented",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Need exact checkpoint-compatible phase origin, frequency, pause/reset semantics and monotonic clock."
+    },
+    {
+      "index": 38,
+      "name": "gait_phase_cos",
+      "simulation_source": "sin/cos of left gait phase from gait_time, INITIAL_GAIT_PHASE and gait_frequency",
+      "physical_candidate": "Future adapter clock/state",
+      "physical_status": "internally derivable but not implemented",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Need exact checkpoint-compatible phase origin, frequency, pause/reset semantics and monotonic clock."
+    },
+    {
+      "index": 39,
+      "name": "reference_pose_delta_l_turn_rad",
+      "simulation_source": "reference_joint_pose - DEFAULT_POSE from gait_reference.py",
+      "physical_candidate": "Could be computed by a Python adapter using the same gait_reference code",
+      "physical_status": "not currently implemented; exact training source revision unverified",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Requires provenance confirmation and exact command/phase/frequency/step-length parameters; do not use as actuator target."
+    },
+    {
+      "index": 40,
+      "name": "reference_pose_delta_l_abduct_rad",
+      "simulation_source": "reference_joint_pose - DEFAULT_POSE from gait_reference.py",
+      "physical_candidate": "Could be computed by a Python adapter using the same gait_reference code",
+      "physical_status": "not currently implemented; exact training source revision unverified",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Requires provenance confirmation and exact command/phase/frequency/step-length parameters; do not use as actuator target."
+    },
+    {
+      "index": 41,
+      "name": "reference_pose_delta_l_hip_rad",
+      "simulation_source": "reference_joint_pose - DEFAULT_POSE from gait_reference.py",
+      "physical_candidate": "Could be computed by a Python adapter using the same gait_reference code",
+      "physical_status": "not currently implemented; exact training source revision unverified",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Requires provenance confirmation and exact command/phase/frequency/step-length parameters; do not use as actuator target."
+    },
+    {
+      "index": 42,
+      "name": "reference_pose_delta_l_shin_rad",
+      "simulation_source": "reference_joint_pose - DEFAULT_POSE from gait_reference.py",
+      "physical_candidate": "Could be computed by a Python adapter using the same gait_reference code",
+      "physical_status": "not currently implemented; exact training source revision unverified",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Requires provenance confirmation and exact command/phase/frequency/step-length parameters; do not use as actuator target."
+    },
+    {
+      "index": 43,
+      "name": "reference_pose_delta_l_tarsus_rad",
+      "simulation_source": "reference_joint_pose - DEFAULT_POSE from gait_reference.py",
+      "physical_candidate": "Could be computed by a Python adapter using the same gait_reference code",
+      "physical_status": "not currently implemented; exact training source revision unverified",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Requires provenance confirmation and exact command/phase/frequency/step-length parameters; do not use as actuator target."
+    },
+    {
+      "index": 44,
+      "name": "reference_pose_delta_r_turn_rad",
+      "simulation_source": "reference_joint_pose - DEFAULT_POSE from gait_reference.py",
+      "physical_candidate": "Could be computed by a Python adapter using the same gait_reference code",
+      "physical_status": "not currently implemented; exact training source revision unverified",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Requires provenance confirmation and exact command/phase/frequency/step-length parameters; do not use as actuator target."
+    },
+    {
+      "index": 45,
+      "name": "reference_pose_delta_r_abduct_rad",
+      "simulation_source": "reference_joint_pose - DEFAULT_POSE from gait_reference.py",
+      "physical_candidate": "Could be computed by a Python adapter using the same gait_reference code",
+      "physical_status": "not currently implemented; exact training source revision unverified",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Requires provenance confirmation and exact command/phase/frequency/step-length parameters; do not use as actuator target."
+    },
+    {
+      "index": 46,
+      "name": "reference_pose_delta_r_hip_rad",
+      "simulation_source": "reference_joint_pose - DEFAULT_POSE from gait_reference.py",
+      "physical_candidate": "Could be computed by a Python adapter using the same gait_reference code",
+      "physical_status": "not currently implemented; exact training source revision unverified",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Requires provenance confirmation and exact command/phase/frequency/step-length parameters; do not use as actuator target."
+    },
+    {
+      "index": 47,
+      "name": "reference_pose_delta_r_shin_rad",
+      "simulation_source": "reference_joint_pose - DEFAULT_POSE from gait_reference.py",
+      "physical_candidate": "Could be computed by a Python adapter using the same gait_reference code",
+      "physical_status": "not currently implemented; exact training source revision unverified",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Requires provenance confirmation and exact command/phase/frequency/step-length parameters; do not use as actuator target."
+    },
+    {
+      "index": 48,
+      "name": "reference_pose_delta_r_tarsus_rad",
+      "simulation_source": "reference_joint_pose - DEFAULT_POSE from gait_reference.py",
+      "physical_candidate": "Could be computed by a Python adapter using the same gait_reference code",
+      "physical_status": "not currently implemented; exact training source revision unverified",
+      "physical_rate": "50 Hz internal",
+      "blocker": "Requires provenance confirmation and exact command/phase/frequency/step-length parameters; do not use as actuator target."
+    },
+    {
+      "index": 49,
+      "name": "lateral_velocity_m_s",
+      "simulation_source": "MuJoCo velocity sensor local component [1]",
+      "physical_candidate": "No direct lateral velocity sensor in supplied hardware",
+      "physical_status": "unavailable",
+      "physical_rate": "none",
+      "blocker": "Accelerometer integration would drift; do not treat as measured velocity."
+    },
+    {
+      "index": 50,
+      "name": "left_foot_contact",
+      "simulation_source": "Any of four toe geoms on each foot contacts floor",
+      "physical_candidate": "One digital support button per foot",
+      "physical_status": "available as coarse binary contact; not equivalent to four toe contacts",
+      "physical_rate": "event-driven, telemetry ~10 Hz",
+      "blocker": "Button location/threshold and contact semantics differ from MuJoCo toe contact; debounce and sample age matter."
+    },
+    {
+      "index": 51,
+      "name": "right_foot_contact",
+      "simulation_source": "Any of four toe geoms on each foot contacts floor",
+      "physical_candidate": "One digital support button per foot",
+      "physical_status": "available as coarse binary contact; not equivalent to four toe contacts",
+      "physical_rate": "event-driven, telemetry ~10 Hz",
+      "blocker": "Button location/threshold and contact semantics differ from MuJoCo toe contact; debounce and sample age matter."
+    }
+  ],
+  "physical_observation_builder_ready": false,
+  "rule": "Missing physical measurements must remain unavailable; never silently replace with zero or command-derived values."
+}

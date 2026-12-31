@@ -1,0 +1,1174 @@
+{
+  "checkpoint": "runs/owl_bird_fixed_track_2000000_steps.zip",
+  "commands_m_s": [
+    0.02,
+    0.05,
+    0.075,
+    0.08
+  ],
+  "gait_frequency_hz": 1.0,
+  "cycles_per_command": 2.0,
+  "results": [
+    {
+      "command_m_s": 0.02,
+      "reset_command_m_s": 0.08,
+      "initial_observation_refresh_max_abs_difference": 0.36929798126220703,
+      "requested_steps": 100,
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "control_frequency_hz": 50.0,
+      "stop_reason": "requested_steps_completed",
+      "max_tilt_deg": 8.957568861961606,
+      "first_action_saturation": {
+        "step": 0,
+        "time_s": 0.02,
+        "indices": [
+          1,
+          3,
+          4,
+          8,
+          9
+        ]
+      },
+      "first_balance_warning_10deg": null,
+      "first_balance_critical_30deg": null,
+      "joint_statistics": {
+        "L_turn": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.766661524772644,
+            "mean": -0.9906130975484848,
+            "saturation_fraction": 0.88
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.33223053544549297,
+            "max": 0.31242117645704814,
+            "mean": 0.023802686425276658,
+            "saturation_fraction": 0.0
+          }
+        },
+        "L_abduct": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -1.0,
+            "mean": -1.0,
+            "saturation_fraction": 1.0
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.5897314555021295,
+            "max": 0.5507803133866986,
+            "mean": -0.043616791908334604,
+            "saturation_fraction": 0.0
+          }
+        },
+        "L_hip": {
+          "raw_action": {
+            "min": -0.14393648505210876,
+            "max": 0.6254408359527588,
+            "mean": 0.194041926600039,
+            "saturation_fraction": 0.0
+          },
+          "filtered_action": {
+            "min": -0.12206660951251438,
+            "max": 0.5435265919438172,
+            "mean": 0.19337584585512027,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": -0.4610333047562572,
+            "max": -0.1282367040280914,
+            "mean": -0.30331207707243985,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -3.656982667549999,
+            "max": 14.713251554029391,
+            "mean": 5.182292693615505,
+            "saturation_fraction": 0.87
+          }
+        },
+        "L_shin": {
+          "raw_action": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "saturation_fraction": 1.0
+          },
+          "filtered_action": {
+            "min": 0.6,
+            "max": 1.0,
+            "mean": 0.9933333333333333,
+            "saturation_fraction": 0.85
+          },
+          "target_rad": {
+            "min": 1.1,
+            "max": 1.3,
+            "mean": 1.296666666666667,
+            "saturation_fraction": 1.0
+          },
+          "actual_delta_default_deg": {
+            "min": 6.363733587528633,
+            "max": 29.425372914886143,
+            "mean": 28.11897242542719,
+            "saturation_fraction": 1.0
+          }
+        },
+        "L_tarsus": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -1.0,
+            "mean": -1.0,
+            "saturation_fraction": 1.0
+          },
+          "filtered_action": {
+            "min": -1.0,
+            "max": -0.6,
+            "mean": -0.9933333333333333,
+            "saturation_fraction": 0.85
+          },
+          "target_rad": {
+            "min": -0.9,
+            "max": -0.7,
+            "mean": -0.8966666666666672,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -30.25596952508436,
+            "max": -6.136175752708509,
+            "mean": -29.066483636500084,
+            "saturation_fraction": 1.0
+          }
+        },
+        "R_turn": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.4488656520843506,
+            "mean": -0.8552234745025635,
+            "saturation_fraction": 0.22
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.4071336818739734,
+            "max": 0.2851231255976678,
+            "mean": 0.035278760433386264,
+            "saturation_fraction": 0.0
+          }
+        },
+        "R_abduct": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.729701817035675,
+            "mean": -0.991137009859085,
+            "saturation_fraction": 0.93
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.7318277694179782,
+            "max": 0.8407292819657161,
+            "mean": -0.15846925504293435,
+            "saturation_fraction": 0.0
+          }
+        },
+        "R_hip": {
+          "raw_action": {
+            "min": -0.2883111536502838,
+            "max": 0.3028576970100403,
+            "mean": -0.09107253633439541,
+            "saturation_fraction": 0.0
+          },
+          "filtered_action": {
+            "min": -0.25052637357641755,
+            "max": 0.24318268677469548,
+            "mean": -0.09101812191506772,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": -0.5252631867882088,
+            "max": -0.2784086566126523,
+            "mean": -0.44550906095753384,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -5.625766187984736,
+            "max": 6.789819897702501,
+            "mean": -2.2901657555203414,
+            "saturation_fraction": 0.8
+          }
+        },
+        "R_shin": {
+          "raw_action": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "saturation_fraction": 1.0
+          },
+          "filtered_action": {
+            "min": 0.6,
+            "max": 1.0,
+            "mean": 0.9933333333333333,
+            "saturation_fraction": 0.85
+          },
+          "target_rad": {
+            "min": 1.1,
+            "max": 1.3,
+            "mean": 1.296666666666667,
+            "saturation_fraction": 1.0
+          },
+          "actual_delta_default_deg": {
+            "min": 5.936740280635031,
+            "max": 30.263372952102188,
+            "mean": 28.673491947396045,
+            "saturation_fraction": 1.0
+          }
+        },
+        "R_tarsus": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -1.0,
+            "mean": -1.0,
+            "saturation_fraction": 1.0
+          },
+          "filtered_action": {
+            "min": -1.0,
+            "max": -0.6,
+            "mean": -0.9933333333333333,
+            "saturation_fraction": 0.85
+          },
+          "target_rad": {
+            "min": -0.9,
+            "max": -0.7,
+            "mean": -0.8966666666666672,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -29.775367141312024,
+            "max": -6.398400134465945,
+            "mean": -28.24887408298201,
+            "saturation_fraction": 1.0
+          }
+        }
+      }
+    },
+    {
+      "command_m_s": 0.05,
+      "reset_command_m_s": 0.08,
+      "initial_observation_refresh_max_abs_difference": 0.23751294612884521,
+      "requested_steps": 100,
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "control_frequency_hz": 50.0,
+      "stop_reason": "requested_steps_completed",
+      "max_tilt_deg": 10.361722496468348,
+      "first_action_saturation": {
+        "step": 0,
+        "time_s": 0.02,
+        "indices": [
+          1,
+          3,
+          4,
+          8,
+          9
+        ]
+      },
+      "first_balance_warning_10deg": {
+        "step": 33,
+        "time_s": 0.68,
+        "tilt_deg": 10.15379152460402
+      },
+      "first_balance_critical_30deg": null,
+      "joint_statistics": {
+        "L_turn": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.7750817537307739,
+            "mean": -0.9900776106119156,
+            "saturation_fraction": 0.89
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.4930914760209706,
+            "max": 0.3742456319720086,
+            "mean": 0.003490170853651731,
+            "saturation_fraction": 0.0
+          }
+        },
+        "L_abduct": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.5073277354240417,
+            "mean": -0.9946744954586029,
+            "saturation_fraction": 0.98
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.7276581089949362,
+            "max": 0.20443080636620548,
+            "mean": -0.15963124647708965,
+            "saturation_fraction": 0.0
+          }
+        },
+        "L_hip": {
+          "raw_action": {
+            "min": -0.15189622342586517,
+            "max": 0.5864946842193604,
+            "mean": 0.19948928985744716,
+            "saturation_fraction": 0.0
+          },
+          "filtered_action": {
+            "min": -0.13162162689203333,
+            "max": 0.5337345420534019,
+            "mean": 0.19880908057945487,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": -0.4658108134460167,
+            "max": -0.13313272897329909,
+            "mean": -0.3005954597102726,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -3.85016737456551,
+            "max": 14.832590739362052,
+            "mean": 5.423602990458914,
+            "saturation_fraction": 0.9
+          }
+        },
+        "L_shin": {
+          "raw_action": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "saturation_fraction": 1.0
+          },
+          "filtered_action": {
+            "min": 0.6,
+            "max": 1.0,
+            "mean": 0.9933333333333333,
+            "saturation_fraction": 0.85
+          },
+          "target_rad": {
+            "min": 1.1,
+            "max": 1.3,
+            "mean": 1.296666666666667,
+            "saturation_fraction": 1.0
+          },
+          "actual_delta_default_deg": {
+            "min": 6.399206928992091,
+            "max": 29.57115384716197,
+            "mean": 28.190302830641127,
+            "saturation_fraction": 1.0
+          }
+        },
+        "L_tarsus": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.3530360460281372,
+            "mean": -0.9935303604602814,
+            "saturation_fraction": 0.99
+          },
+          "filtered_action": {
+            "min": -1.0,
+            "max": -0.6,
+            "mean": -0.9868636937936146,
+            "saturation_fraction": 0.7
+          },
+          "target_rad": {
+            "min": -0.9,
+            "max": -0.7,
+            "mean": -0.8934318468968077,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -30.20060925426612,
+            "max": -6.120188383881742,
+            "mean": -28.85950639882487,
+            "saturation_fraction": 1.0
+          }
+        },
+        "R_turn": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.45407554507255554,
+            "mean": -0.8420091262459755,
+            "saturation_fraction": 0.23
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.39803441623314506,
+            "max": 0.2782741331785965,
+            "mean": 0.023458139651533778,
+            "saturation_fraction": 0.0
+          }
+        },
+        "R_abduct": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.5570029020309448,
+            "mean": -0.9774570679664611,
+            "saturation_fraction": 0.87
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.621931731697409,
+            "max": 0.8317020411999639,
+            "mean": -0.06738856719931106,
+            "saturation_fraction": 0.0
+          }
+        },
+        "R_hip": {
+          "raw_action": {
+            "min": -0.2914509177207947,
+            "max": 0.37817829847335815,
+            "mean": -0.06771448001265526,
+            "saturation_fraction": 0.0
+          },
+          "filtered_action": {
+            "min": -0.2642200746624471,
+            "max": 0.33074000012186666,
+            "mean": -0.06788021638934168,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": -0.5321100373312235,
+            "max": -0.2346299999390667,
+            "mean": -0.4339401081946708,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -6.097274242622163,
+            "max": 8.422520917775444,
+            "mean": -1.7327445249372273,
+            "saturation_fraction": 0.87
+          }
+        },
+        "R_shin": {
+          "raw_action": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "saturation_fraction": 1.0
+          },
+          "filtered_action": {
+            "min": 0.6,
+            "max": 1.0,
+            "mean": 0.9933333333333333,
+            "saturation_fraction": 0.85
+          },
+          "target_rad": {
+            "min": 1.1,
+            "max": 1.3,
+            "mean": 1.296666666666667,
+            "saturation_fraction": 1.0
+          },
+          "actual_delta_default_deg": {
+            "min": 5.881042303756224,
+            "max": 30.180973404853592,
+            "mean": 28.577298743747313,
+            "saturation_fraction": 1.0
+          }
+        },
+        "R_tarsus": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -1.0,
+            "mean": -1.0,
+            "saturation_fraction": 1.0
+          },
+          "filtered_action": {
+            "min": -1.0,
+            "max": -0.6,
+            "mean": -0.9933333333333333,
+            "saturation_fraction": 0.85
+          },
+          "target_rad": {
+            "min": -0.9,
+            "max": -0.7,
+            "mean": -0.8966666666666672,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -30.008327688796026,
+            "max": -6.420713372580356,
+            "mean": -28.31226849826393,
+            "saturation_fraction": 1.0
+          }
+        }
+      }
+    },
+    {
+      "command_m_s": 0.075,
+      "reset_command_m_s": 0.08,
+      "initial_observation_refresh_max_abs_difference": 0.05432766675949097,
+      "requested_steps": 100,
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "control_frequency_hz": 50.0,
+      "stop_reason": "requested_steps_completed",
+      "max_tilt_deg": 12.694032359771048,
+      "first_action_saturation": {
+        "step": 0,
+        "time_s": 0.02,
+        "indices": [
+          1,
+          3,
+          4,
+          8,
+          9
+        ]
+      },
+      "first_balance_warning_10deg": {
+        "step": 30,
+        "time_s": 0.62,
+        "tilt_deg": 10.270109076787575
+      },
+      "first_balance_critical_30deg": null,
+      "joint_statistics": {
+        "L_turn": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.6256608963012695,
+            "mean": -0.9759506726264954,
+            "saturation_fraction": 0.84
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.2734021740275013,
+            "max": 0.32229818456453674,
+            "mean": -0.007864379177197463,
+            "saturation_fraction": 0.0
+          }
+        },
+        "L_abduct": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.7759978771209717,
+            "mean": -0.9922922033071518,
+            "saturation_fraction": 0.94
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.7591309692064379,
+            "max": 0.5382848183701554,
+            "mean": -0.045689309494421605,
+            "saturation_fraction": 0.0
+          }
+        },
+        "L_hip": {
+          "raw_action": {
+            "min": -0.1544637382030487,
+            "max": 0.6039683818817139,
+            "mean": 0.22858865451067686,
+            "saturation_fraction": 0.0
+          },
+          "filtered_action": {
+            "min": -0.11693034453551496,
+            "max": 0.5483209106585596,
+            "mean": 0.22799358979874879,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": -0.4584651722677575,
+            "max": -0.12583954467072023,
+            "mean": -0.2860032051006256,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -3.6519270743703447,
+            "max": 15.525903601067276,
+            "mean": 6.2904007433354945,
+            "saturation_fraction": 0.97
+          }
+        },
+        "L_shin": {
+          "raw_action": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "saturation_fraction": 1.0
+          },
+          "filtered_action": {
+            "min": 0.6,
+            "max": 1.0,
+            "mean": 0.9933333333333333,
+            "saturation_fraction": 0.85
+          },
+          "target_rad": {
+            "min": 1.1,
+            "max": 1.3,
+            "mean": 1.296666666666667,
+            "saturation_fraction": 1.0
+          },
+          "actual_delta_default_deg": {
+            "min": 6.438511078238582,
+            "max": 29.451097354157344,
+            "mean": 28.171700376972808,
+            "saturation_fraction": 1.0
+          }
+        },
+        "L_tarsus": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.8838750123977661,
+            "mean": -0.9977544033527375,
+            "saturation_fraction": 0.98
+          },
+          "filtered_action": {
+            "min": -1.0,
+            "max": -0.6,
+            "mean": -0.9910877366860708,
+            "saturation_fraction": 0.71
+          },
+          "target_rad": {
+            "min": -0.9,
+            "max": -0.7,
+            "mean": -0.8955438683430359,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -30.316468612427922,
+            "max": -6.103070488809224,
+            "mean": -28.95546668426018,
+            "saturation_fraction": 1.0
+          }
+        },
+        "R_turn": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.2568991482257843,
+            "mean": -0.7839403328299522,
+            "saturation_fraction": 0.18
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.3937344518972408,
+            "max": 0.31291701345346246,
+            "mean": 0.013114976547186567,
+            "saturation_fraction": 0.0
+          }
+        },
+        "R_abduct": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.6284230351448059,
+            "mean": -0.9709900200366974,
+            "saturation_fraction": 0.83
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.7339397703638383,
+            "max": 0.7700886476317089,
+            "mean": -0.10831941655459167,
+            "saturation_fraction": 0.0
+          }
+        },
+        "R_hip": {
+          "raw_action": {
+            "min": -0.2722015082836151,
+            "max": 0.40695512294769287,
+            "mean": -0.05075050048530102,
+            "saturation_fraction": 0.0
+          },
+          "filtered_action": {
+            "min": -0.24953499895247447,
+            "max": 0.3425004125919374,
+            "mean": -0.05085846700944277,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": -0.5247674994762372,
+            "max": -0.2287497937040313,
+            "mean": -0.42542923350472145,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -6.019447749271016,
+            "max": 10.463201390086281,
+            "mean": -1.2984192061049282,
+            "saturation_fraction": 0.87
+          }
+        },
+        "R_shin": {
+          "raw_action": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "saturation_fraction": 1.0
+          },
+          "filtered_action": {
+            "min": 0.6,
+            "max": 1.0,
+            "mean": 0.9933333333333333,
+            "saturation_fraction": 0.85
+          },
+          "target_rad": {
+            "min": 1.1,
+            "max": 1.3,
+            "mean": 1.296666666666667,
+            "saturation_fraction": 1.0
+          },
+          "actual_delta_default_deg": {
+            "min": 5.803169493486156,
+            "max": 30.11316923377606,
+            "mean": 28.536537367351688,
+            "saturation_fraction": 1.0
+          }
+        },
+        "R_tarsus": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.9315686225891113,
+            "mean": -0.9993156862258911,
+            "saturation_fraction": 0.99
+          },
+          "filtered_action": {
+            "min": -1.0,
+            "max": -0.6,
+            "mean": -0.9926490195592246,
+            "saturation_fraction": 0.73
+          },
+          "target_rad": {
+            "min": -0.9,
+            "max": -0.7,
+            "mean": -0.8963245097796125,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -29.941780099429565,
+            "max": -6.452827516918582,
+            "mean": -28.385775870353285,
+            "saturation_fraction": 1.0
+          }
+        }
+      }
+    },
+    {
+      "command_m_s": 0.08,
+      "reset_command_m_s": 0.08,
+      "initial_observation_refresh_max_abs_difference": 0.0,
+      "requested_steps": 100,
+      "recorded_steps": 62,
+      "recorded_duration_s": 1.24,
+      "control_frequency_hz": 50.0,
+      "stop_reason": "simulation_fall",
+      "max_tilt_deg": 60.14352780946175,
+      "first_action_saturation": {
+        "step": 0,
+        "time_s": 0.02,
+        "indices": [
+          1,
+          3,
+          4,
+          8,
+          9
+        ]
+      },
+      "first_balance_warning_10deg": {
+        "step": 28,
+        "time_s": 0.58,
+        "tilt_deg": 10.723870937411766
+      },
+      "first_balance_critical_30deg": {
+        "step": 53,
+        "time_s": 1.08,
+        "tilt_deg": 31.78754656755031
+      },
+      "joint_statistics": {
+        "L_turn": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.592988908290863,
+            "mean": -0.9393771704166166,
+            "saturation_fraction": 0.6290322580645161
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.24729405753578568,
+            "max": 0.3225259405451869,
+            "mean": 0.01570576202466473,
+            "saturation_fraction": 0.0
+          }
+        },
+        "L_abduct": {
+          "raw_action": {
+            "min": -1.0,
+            "max": 0.21424415707588196,
+            "mean": -0.9264967686706974,
+            "saturation_fraction": 0.7580645161290323
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.6415934372911491,
+            "max": 0.8693306551773847,
+            "mean": 0.0006188810678976223,
+            "saturation_fraction": 0.0
+          }
+        },
+        "L_hip": {
+          "raw_action": {
+            "min": -0.15296608209609985,
+            "max": 1.0,
+            "mean": 0.34141369632655577,
+            "saturation_fraction": 0.03225806451612903
+          },
+          "filtered_action": {
+            "min": -0.09177964925765991,
+            "max": 0.698181905521053,
+            "mean": 0.33390636400912516,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": -0.44588982462883,
+            "max": -0.05090904723947354,
+            "mean": -0.2330468179954375,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -1.0771698974245438,
+            "max": 16.54173068025041,
+            "mean": 9.314115950150828,
+            "saturation_fraction": 0.9838709677419355
+          }
+        },
+        "L_shin": {
+          "raw_action": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "saturation_fraction": 1.0
+          },
+          "filtered_action": {
+            "min": 0.6,
+            "max": 1.0,
+            "mean": 0.9892473118279569,
+            "saturation_fraction": 0.7580645161290323
+          },
+          "target_rad": {
+            "min": 1.1,
+            "max": 1.3,
+            "mean": 1.2946236559139783,
+            "saturation_fraction": 1.0
+          },
+          "actual_delta_default_deg": {
+            "min": 6.441458977015136,
+            "max": 29.76791076763449,
+            "mean": 28.056732980119452,
+            "saturation_fraction": 1.0
+          }
+        },
+        "L_tarsus": {
+          "raw_action": {
+            "min": -1.0,
+            "max": 0.6475966572761536,
+            "mean": -0.9304286001190063,
+            "saturation_fraction": 0.8870967741935484
+          },
+          "filtered_action": {
+            "min": -0.9999999999999997,
+            "max": 0.12714426577354976,
+            "mean": -0.9317957427617327,
+            "saturation_fraction": 0.43548387096774194
+          },
+          "target_rad": {
+            "min": -0.8999999999999999,
+            "max": -0.33642786711322514,
+            "mean": -0.8658978713808663,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -30.321385776671026,
+            "max": -6.101852883808391,
+            "mean": -27.51107526143658,
+            "saturation_fraction": 1.0
+          }
+        },
+        "R_turn": {
+          "raw_action": {
+            "min": -1.0,
+            "max": 0.5664429068565369,
+            "mean": -0.46098383738388937,
+            "saturation_fraction": 0.03225806451612903
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.3916522380192806,
+            "max": 0.2829800294916187,
+            "mean": -0.03502642670510637,
+            "saturation_fraction": 0.0
+          }
+        },
+        "R_abduct": {
+          "raw_action": {
+            "min": -1.0,
+            "max": -0.3465064465999603,
+            "mean": -0.9240634422148427,
+            "saturation_fraction": 0.6612903225806451
+          },
+          "filtered_action": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -0.8770466747327906,
+            "max": 0.7627763203522745,
+            "mean": -0.0780420485836058,
+            "saturation_fraction": 0.0
+          }
+        },
+        "R_hip": {
+          "raw_action": {
+            "min": -0.3436231017112732,
+            "max": 1.0,
+            "mean": 0.1236009998547454,
+            "saturation_fraction": 0.016129032258064516
+          },
+          "filtered_action": {
+            "min": -0.2939978755733267,
+            "max": 0.8283521388880468,
+            "mean": 0.1195688869703042,
+            "saturation_fraction": 0.0
+          },
+          "target_rad": {
+            "min": -0.5469989377866633,
+            "max": 0.014176069444023387,
+            "mean": -0.34021555651484786,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -6.013303118099067,
+            "max": 18.966301348435792,
+            "mean": 3.297761513265479,
+            "saturation_fraction": 0.8548387096774194
+          }
+        },
+        "R_shin": {
+          "raw_action": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "saturation_fraction": 1.0
+          },
+          "filtered_action": {
+            "min": 0.6,
+            "max": 1.0,
+            "mean": 0.9892473118279569,
+            "saturation_fraction": 0.7580645161290323
+          },
+          "target_rad": {
+            "min": 1.1,
+            "max": 1.3,
+            "mean": 1.2946236559139783,
+            "saturation_fraction": 1.0
+          },
+          "actual_delta_default_deg": {
+            "min": 5.794753591301958,
+            "max": 30.106521547038696,
+            "mean": 28.102701678105536,
+            "saturation_fraction": 1.0
+          }
+        },
+        "R_tarsus": {
+          "raw_action": {
+            "min": -1.0,
+            "max": 0.775244951248169,
+            "mean": -0.8726181558543636,
+            "saturation_fraction": 0.8709677419354839
+          },
+          "filtered_action": {
+            "min": -1.0,
+            "max": 0.4015757876725006,
+            "mean": -0.8763690212989523,
+            "saturation_fraction": 0.5967741935483871
+          },
+          "target_rad": {
+            "min": -0.9,
+            "max": -0.19921210616374974,
+            "mean": -0.8381845106494763,
+            "saturation_fraction": 0.0
+          },
+          "actual_delta_default_deg": {
+            "min": -30.003379368680974,
+            "max": 7.831976072043944,
+            "mean": -25.573020774369706,
+            "saturation_fraction": 0.9838709677419355
+          }
+        }
+      }
+    }
+  ],
+  "safety_note": "Simulation only. No physical servo commands are sent."
+}

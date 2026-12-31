@@ -1,0 +1,849 @@
+{
+  "purpose": "Fast checkpoint triage only; not a walking stability or physical safety certification.",
+  "command_m_s": 0.05,
+  "gait_frequency_hz": 1.0,
+  "cycles_requested": 2.0,
+  "steps_requested": 100,
+  "checkpoint_dir": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs",
+  "total_checkpoints_found": 12,
+  "successful_checkpoints": 11,
+  "ranking_criterion": "lowest mean deterministic saturation across active shin/tarsus actions [3,4,8,9], then lowest mean Gaussian probability outside [-1,1]",
+  "ranked_candidates": [
+    "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_200000_steps.zip",
+    "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_400000_steps.zip",
+    "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_reference_final.zip",
+    "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_2000000_steps.zip",
+    "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_600000_steps.zip",
+    "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_800000_steps.zip",
+    "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_1000000_steps.zip",
+    "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_1200000_steps.zip",
+    "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_1400000_steps.zip",
+    "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_1800000_steps.zip",
+    "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_1600000_steps.zip"
+  ],
+  "results": [
+    {
+      "checkpoint": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_200000_steps.zip",
+      "status": "ok",
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "stop_reason": "requested_steps_completed",
+      "reset_command_m_s": 0.08,
+      "command_m_s": 0.05,
+      "max_tilt_deg": 11.687514838713323,
+      "critical_joint_saturation_fraction": 0.22,
+      "critical_joint_mean_clip_probability": 0.3962231555824098,
+      "per_joint": {
+        "L_turn": {
+          "mean_gaussian_mean": -0.033577993512153625,
+          "mean_gaussian_std": 1.0044938325881958,
+          "mean_probability_sample_outside_bounds": 0.3232794526505636,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_abduct": {
+          "mean_gaussian_mean": -0.12090753763914108,
+          "mean_gaussian_std": 1.0223886966705322,
+          "mean_probability_sample_outside_bounds": 0.3326291303400984,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_hip": {
+          "mean_gaussian_mean": 0.31254640221595764,
+          "mean_gaussian_std": 0.9341496825218201,
+          "mean_probability_sample_outside_bounds": 0.370058089701545,
+          "deterministic_saturation_fraction": 0.05
+        },
+        "L_shin": {
+          "mean_gaussian_mean": 0.15992124378681183,
+          "mean_gaussian_std": 0.9387240409851074,
+          "mean_probability_sample_outside_bounds": 0.31359535933956684,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_tarsus": {
+          "mean_gaussian_mean": -0.7411141395568848,
+          "mean_gaussian_std": 0.9332521557807922,
+          "mean_probability_sample_outside_bounds": 0.4709216933238454,
+          "deterministic_saturation_fraction": 0.45
+        },
+        "R_turn": {
+          "mean_gaussian_mean": -0.0720849484205246,
+          "mean_gaussian_std": 1.0055304765701294,
+          "mean_probability_sample_outside_bounds": 0.3226537757660455,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_abduct": {
+          "mean_gaussian_mean": -0.19931378960609436,
+          "mean_gaussian_std": 0.9861738085746765,
+          "mean_probability_sample_outside_bounds": 0.33089200664593527,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_hip": {
+          "mean_gaussian_mean": -0.07696607708930969,
+          "mean_gaussian_std": 0.9489832520484924,
+          "mean_probability_sample_outside_bounds": 0.3144664848929938,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_shin": {
+          "mean_gaussian_mean": 0.5083305239677429,
+          "mean_gaussian_std": 0.9312563538551331,
+          "mean_probability_sample_outside_bounds": 0.38434996386490217,
+          "deterministic_saturation_fraction": 0.13
+        },
+        "R_tarsus": {
+          "mean_gaussian_mean": -0.5234120488166809,
+          "mean_gaussian_std": 0.9559945464134216,
+          "mean_probability_sample_outside_bounds": 0.41602560580132475,
+          "deterministic_saturation_fraction": 0.3
+        }
+      }
+    },
+    {
+      "checkpoint": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_400000_steps.zip",
+      "status": "ok",
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "stop_reason": "requested_steps_completed",
+      "reset_command_m_s": 0.08,
+      "command_m_s": 0.05,
+      "max_tilt_deg": 7.47730660159821,
+      "critical_joint_saturation_fraction": 0.84,
+      "critical_joint_mean_clip_probability": 0.695734031449652,
+      "per_joint": {
+        "L_turn": {
+          "mean_gaussian_mean": -0.36420634388923645,
+          "mean_gaussian_std": 1.0384283065795898,
+          "mean_probability_sample_outside_bounds": 0.3662366648290093,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_abduct": {
+          "mean_gaussian_mean": -0.4746890366077423,
+          "mean_gaussian_std": 1.0648142099380493,
+          "mean_probability_sample_outside_bounds": 0.3941111037365708,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_hip": {
+          "mean_gaussian_mean": 0.6439318656921387,
+          "mean_gaussian_std": 0.8979290127754211,
+          "mean_probability_sample_outside_bounds": 0.3823764258525851,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_shin": {
+          "mean_gaussian_mean": 0.9458919763565063,
+          "mean_gaussian_std": 0.8845784664154053,
+          "mean_probability_sample_outside_bounds": 0.4909143728073457,
+          "deterministic_saturation_fraction": 0.39
+        },
+        "L_tarsus": {
+          "mean_gaussian_mean": -1.9645816087722778,
+          "mean_gaussian_std": 0.8776975870132446,
+          "mean_probability_sample_outside_bounds": 0.862437078832768,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_turn": {
+          "mean_gaussian_mean": -0.2060704380273819,
+          "mean_gaussian_std": 1.0314840078353882,
+          "mean_probability_sample_outside_bounds": 0.34224956225821446,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_abduct": {
+          "mean_gaussian_mean": 0.1054837703704834,
+          "mean_gaussian_std": 1.0045108795166016,
+          "mean_probability_sample_outside_bounds": 0.32298903686441166,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_hip": {
+          "mean_gaussian_mean": -0.038313187658786774,
+          "mean_gaussian_std": 0.9087857604026794,
+          "mean_probability_sample_outside_bounds": 0.27250621667048613,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_shin": {
+          "mean_gaussian_mean": 1.5325199365615845,
+          "mean_gaussian_std": 0.9029436707496643,
+          "mean_probability_sample_outside_bounds": 0.7216539786493306,
+          "deterministic_saturation_fraction": 0.98
+        },
+        "R_tarsus": {
+          "mean_gaussian_mean": -1.4969804286956787,
+          "mean_gaussian_std": 0.9058243036270142,
+          "mean_probability_sample_outside_bounds": 0.7079306955091634,
+          "deterministic_saturation_fraction": 0.99
+        }
+      }
+    },
+    {
+      "checkpoint": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_600000_steps.zip",
+      "status": "ok",
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "stop_reason": "requested_steps_completed",
+      "reset_command_m_s": 0.08,
+      "command_m_s": 0.05,
+      "max_tilt_deg": 12.953592016438302,
+      "critical_joint_saturation_fraction": 1.0,
+      "critical_joint_mean_clip_probability": 0.8980094420346846,
+      "per_joint": {
+        "L_turn": {
+          "mean_gaussian_mean": -0.7877137064933777,
+          "mean_gaussian_std": 1.0763455629348755,
+          "mean_probability_sample_outside_bounds": 0.4714222114953042,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_abduct": {
+          "mean_gaussian_mean": -0.961134672164917,
+          "mean_gaussian_std": 1.0706313848495483,
+          "mean_probability_sample_outside_bounds": 0.5192371434468204,
+          "deterministic_saturation_fraction": 0.2
+        },
+        "L_hip": {
+          "mean_gaussian_mean": 0.5504521131515503,
+          "mean_gaussian_std": 0.901690661907196,
+          "mean_probability_sample_outside_bounds": 0.3557247101821156,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_shin": {
+          "mean_gaussian_mean": 1.8575925827026367,
+          "mean_gaussian_std": 0.8641643524169922,
+          "mean_probability_sample_outside_bounds": 0.8375263424952243,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_tarsus": {
+          "mean_gaussian_mean": -2.7093076705932617,
+          "mean_gaussian_std": 0.8525077104568481,
+          "mean_probability_sample_outside_bounds": 0.9704082429208243,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_turn": {
+          "mean_gaussian_mean": -0.3580203950405121,
+          "mean_gaussian_std": 1.0554296970367432,
+          "mean_probability_sample_outside_bounds": 0.3709943204449535,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_abduct": {
+          "mean_gaussian_mean": -0.07232911884784698,
+          "mean_gaussian_std": 1.0024124383926392,
+          "mean_probability_sample_outside_bounds": 0.3214537083960329,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_hip": {
+          "mean_gaussian_mean": -0.08696944266557693,
+          "mean_gaussian_std": 0.8921701908111572,
+          "mean_probability_sample_outside_bounds": 0.26814974122232,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_shin": {
+          "mean_gaussian_mean": 2.8368918895721436,
+          "mean_gaussian_std": 0.8772209882736206,
+          "mean_probability_sample_outside_bounds": 0.976384311846579,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_tarsus": {
+          "mean_gaussian_mean": -1.7845462560653687,
+          "mean_gaussian_std": 0.8957154154777527,
+          "mean_probability_sample_outside_bounds": 0.8077188708761106,
+          "deterministic_saturation_fraction": 1.0
+        }
+      }
+    },
+    {
+      "checkpoint": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_800000_steps.zip",
+      "status": "ok",
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "stop_reason": "requested_steps_completed",
+      "reset_command_m_s": 0.08,
+      "command_m_s": 0.05,
+      "max_tilt_deg": 6.111152081547386,
+      "critical_joint_saturation_fraction": 1.0,
+      "critical_joint_mean_clip_probability": 0.940317096111065,
+      "per_joint": {
+        "L_turn": {
+          "mean_gaussian_mean": -0.6472547650337219,
+          "mean_gaussian_std": 1.102075219154358,
+          "mean_probability_sample_outside_bounds": 0.44246930431644443,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_abduct": {
+          "mean_gaussian_mean": -1.552245020866394,
+          "mean_gaussian_std": 1.1025762557983398,
+          "mean_probability_sample_outside_bounds": 0.7018368863954356,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_hip": {
+          "mean_gaussian_mean": 0.36880823969841003,
+          "mean_gaussian_std": 0.856278657913208,
+          "mean_probability_sample_outside_bounds": 0.2890620403781192,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_shin": {
+          "mean_gaussian_mean": 2.0387821197509766,
+          "mean_gaussian_std": 0.8703356981277466,
+          "mean_probability_sample_outside_bounds": 0.8804228606832453,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_tarsus": {
+          "mean_gaussian_mean": -2.987333059310913,
+          "mean_gaussian_std": 0.8618710041046143,
+          "mean_probability_sample_outside_bounds": 0.9880581673394438,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_turn": {
+          "mean_gaussian_mean": -0.06818249821662903,
+          "mean_gaussian_std": 1.0864847898483276,
+          "mean_probability_sample_outside_bounds": 0.3584375466984622,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_abduct": {
+          "mean_gaussian_mean": -0.08297116309404373,
+          "mean_gaussian_std": 1.0159177780151367,
+          "mean_probability_sample_outside_bounds": 0.32721202097297053,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_hip": {
+          "mean_gaussian_mean": -0.16714762151241302,
+          "mean_gaussian_std": 0.8542490601539612,
+          "mean_probability_sample_outside_bounds": 0.25224876902099735,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_shin": {
+          "mean_gaussian_mean": 3.85318660736084,
+          "mean_gaussian_std": 0.9031618237495422,
+          "mean_probability_sample_outside_bounds": 0.9985747689195837,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_tarsus": {
+          "mean_gaussian_mean": -2.144535779953003,
+          "mean_gaussian_std": 0.8650197386741638,
+          "mean_probability_sample_outside_bounds": 0.8942125875019865,
+          "deterministic_saturation_fraction": 1.0
+        }
+      }
+    },
+    {
+      "checkpoint": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_1000000_steps.zip",
+      "status": "ok",
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "stop_reason": "requested_steps_completed",
+      "reset_command_m_s": 0.08,
+      "command_m_s": 0.05,
+      "max_tilt_deg": 5.209054063646323,
+      "critical_joint_saturation_fraction": 1.0,
+      "critical_joint_mean_clip_probability": 0.9462191795788223,
+      "per_joint": {
+        "L_turn": {
+          "mean_gaussian_mean": -1.2120413780212402,
+          "mean_gaussian_std": 1.1166760921478271,
+          "mean_probability_sample_outside_bounds": 0.599444835985507,
+          "deterministic_saturation_fraction": 0.93
+        },
+        "L_abduct": {
+          "mean_gaussian_mean": -1.744181513786316,
+          "mean_gaussian_std": 1.1136677265167236,
+          "mean_probability_sample_outside_bounds": 0.7540635389915249,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_hip": {
+          "mean_gaussian_mean": 0.37865176796913147,
+          "mean_gaussian_std": 0.7882335782051086,
+          "mean_probability_sample_outside_bounds": 0.27871737633296273,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_shin": {
+          "mean_gaussian_mean": 1.9183071851730347,
+          "mean_gaussian_std": 0.8379696011543274,
+          "mean_probability_sample_outside_bounds": 0.8548520763981312,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_tarsus": {
+          "mean_gaussian_mean": -3.1273229122161865,
+          "mean_gaussian_std": 0.8365442156791687,
+          "mean_probability_sample_outside_bounds": 0.9912363040581397,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_turn": {
+          "mean_gaussian_mean": -0.0030684410594403744,
+          "mean_gaussian_std": 1.0978292226791382,
+          "mean_probability_sample_outside_bounds": 0.3635747814296127,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_abduct": {
+          "mean_gaussian_mean": -0.9318906664848328,
+          "mean_gaussian_std": 1.0114095211029053,
+          "mean_probability_sample_outside_bounds": 0.501640736742656,
+          "deterministic_saturation_fraction": 0.13
+        },
+        "R_hip": {
+          "mean_gaussian_mean": -0.04430946335196495,
+          "mean_gaussian_std": 0.793151319026947,
+          "mean_probability_sample_outside_bounds": 0.2350586320750907,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_shin": {
+          "mean_gaussian_mean": 3.769352674484253,
+          "mean_gaussian_std": 0.9201230406761169,
+          "mean_probability_sample_outside_bounds": 0.997469436219104,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_tarsus": {
+          "mean_gaussian_mean": -2.529658555984497,
+          "mean_gaussian_std": 0.8516594171524048,
+          "mean_probability_sample_outside_bounds": 0.9413189016399148,
+          "deterministic_saturation_fraction": 1.0
+        }
+      }
+    },
+    {
+      "checkpoint": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_1200000_steps.zip",
+      "status": "ok",
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "stop_reason": "requested_steps_completed",
+      "reset_command_m_s": 0.08,
+      "command_m_s": 0.05,
+      "max_tilt_deg": 5.410531877806334,
+      "critical_joint_saturation_fraction": 1.0,
+      "critical_joint_mean_clip_probability": 0.9593195276222087,
+      "per_joint": {
+        "L_turn": {
+          "mean_gaussian_mean": -2.1043503284454346,
+          "mean_gaussian_std": 1.1350387334823608,
+          "mean_probability_sample_outside_bounds": 0.8367426536345391,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_abduct": {
+          "mean_gaussian_mean": -1.8379809856414795,
+          "mean_gaussian_std": 1.1412723064422607,
+          "mean_probability_sample_outside_bounds": 0.774196499348662,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_hip": {
+          "mean_gaussian_mean": 0.363460510969162,
+          "mean_gaussian_std": 0.7323560118675232,
+          "mean_probability_sample_outside_bounds": 0.23797129714920282,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_shin": {
+          "mean_gaussian_mean": 1.925319790840149,
+          "mean_gaussian_std": 0.8158426880836487,
+          "mean_probability_sample_outside_bounds": 0.8631807433009447,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_tarsus": {
+          "mean_gaussian_mean": -3.7879908084869385,
+          "mean_gaussian_std": 0.8466747403144836,
+          "mean_probability_sample_outside_bounds": 0.9988429913135444,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_turn": {
+          "mean_gaussian_mean": 0.15304164588451385,
+          "mean_gaussian_std": 1.1315945386886597,
+          "mean_probability_sample_outside_bounds": 0.38139410259126727,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_abduct": {
+          "mean_gaussian_mean": -1.4241334199905396,
+          "mean_gaussian_std": 1.042769193649292,
+          "mean_probability_sample_outside_bounds": 0.6676379095075486,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_hip": {
+          "mean_gaussian_mean": -0.011867940425872803,
+          "mean_gaussian_std": 0.7174829840660095,
+          "mean_probability_sample_outside_bounds": 0.17163061765325466,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_shin": {
+          "mean_gaussian_mean": 4.036089897155762,
+          "mean_gaussian_std": 0.9152124524116516,
+          "mean_probability_sample_outside_bounds": 0.9990033255957208,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_tarsus": {
+          "mean_gaussian_mean": -2.906838893890381,
+          "mean_gaussian_std": 0.8460245728492737,
+          "mean_probability_sample_outside_bounds": 0.9762510502786249,
+          "deterministic_saturation_fraction": 1.0
+        }
+      }
+    },
+    {
+      "checkpoint": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_1400000_steps.zip",
+      "status": "ok",
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "stop_reason": "requested_steps_completed",
+      "reset_command_m_s": 0.08,
+      "command_m_s": 0.05,
+      "max_tilt_deg": 5.6727522769655945,
+      "critical_joint_saturation_fraction": 1.0,
+      "critical_joint_mean_clip_probability": 0.988901063510481,
+      "per_joint": {
+        "L_turn": {
+          "mean_gaussian_mean": -2.593555212020874,
+          "mean_gaussian_std": 1.1585155725479126,
+          "mean_probability_sample_outside_bounds": 0.9152242618455065,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_abduct": {
+          "mean_gaussian_mean": -2.0397160053253174,
+          "mean_gaussian_std": 1.2185733318328857,
+          "mean_probability_sample_outside_bounds": 0.8087964390924207,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_hip": {
+          "mean_gaussian_mean": 0.16879728436470032,
+          "mean_gaussian_std": 0.658356249332428,
+          "mean_probability_sample_outside_bounds": 0.15634265279721726,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_shin": {
+          "mean_gaussian_mean": 2.675464391708374,
+          "mean_gaussian_std": 0.8139505982398987,
+          "mean_probability_sample_outside_bounds": 0.976605935808397,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_tarsus": {
+          "mean_gaussian_mean": -4.421475410461426,
+          "mean_gaussian_std": 0.8483505845069885,
+          "mean_probability_sample_outside_bounds": 0.9997058887139267,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_turn": {
+          "mean_gaussian_mean": -0.8054089546203613,
+          "mean_gaussian_std": 1.1686122417449951,
+          "mean_probability_sample_outside_bounds": 0.49531579675133713,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_abduct": {
+          "mean_gaussian_mean": -1.226627230644226,
+          "mean_gaussian_std": 1.104412317276001,
+          "mean_probability_sample_outside_bounds": 0.6033092338190911,
+          "deterministic_saturation_fraction": 0.97
+        },
+        "R_hip": {
+          "mean_gaussian_mean": 0.01832769066095352,
+          "mean_gaussian_std": 0.6367783546447754,
+          "mean_probability_sample_outside_bounds": 0.1269256636215106,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_shin": {
+          "mean_gaussian_mean": 3.0780880451202393,
+          "mean_gaussian_std": 0.9456075429916382,
+          "mean_probability_sample_outside_bounds": 0.9838029262950415,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_tarsus": {
+          "mean_gaussian_mean": -3.291511297225952,
+          "mean_gaussian_std": 0.823566198348999,
+          "mean_probability_sample_outside_bounds": 0.9954895032245595,
+          "deterministic_saturation_fraction": 1.0
+        }
+      }
+    },
+    {
+      "checkpoint": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_1600000_steps.zip",
+      "status": "ok",
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "stop_reason": "requested_steps_completed",
+      "reset_command_m_s": 0.08,
+      "command_m_s": 0.05,
+      "max_tilt_deg": 5.409597724277195,
+      "critical_joint_saturation_fraction": 1.0,
+      "critical_joint_mean_clip_probability": 0.9903744295077231,
+      "per_joint": {
+        "L_turn": {
+          "mean_gaussian_mean": -1.9221664667129517,
+          "mean_gaussian_std": 1.209875464439392,
+          "mean_probability_sample_outside_bounds": 0.7844195981357991,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_abduct": {
+          "mean_gaussian_mean": -2.007331609725952,
+          "mean_gaussian_std": 1.3050793409347534,
+          "mean_probability_sample_outside_bounds": 0.789968273202011,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_hip": {
+          "mean_gaussian_mean": 0.05145470052957535,
+          "mean_gaussian_std": 0.5645889639854431,
+          "mean_probability_sample_outside_bounds": 0.08792184306245204,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_shin": {
+          "mean_gaussian_mean": 3.4596993923187256,
+          "mean_gaussian_std": 0.8463660478591919,
+          "mean_probability_sample_outside_bounds": 0.9972420360735401,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_tarsus": {
+          "mean_gaussian_mean": -3.9904394149780273,
+          "mean_gaussian_std": 0.8703365325927734,
+          "mean_probability_sample_outside_bounds": 0.9989699263603665,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_turn": {
+          "mean_gaussian_mean": -0.9151264429092407,
+          "mean_gaussian_std": 1.2140082120895386,
+          "mean_probability_sample_outside_bounds": 0.5296040912084116,
+          "deterministic_saturation_fraction": 0.01
+        },
+        "R_abduct": {
+          "mean_gaussian_mean": -2.0104141235351562,
+          "mean_gaussian_std": 1.1365087032318115,
+          "mean_probability_sample_outside_bounds": 0.8164606266898825,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_hip": {
+          "mean_gaussian_mean": -0.035987284034490585,
+          "mean_gaussian_std": 0.542914867401123,
+          "mean_probability_sample_outside_bounds": 0.07095425219211215,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_shin": {
+          "mean_gaussian_mean": 3.6179187297821045,
+          "mean_gaussian_std": 0.9606941938400269,
+          "mean_probability_sample_outside_bounds": 0.9956391781000014,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_tarsus": {
+          "mean_gaussian_mean": -2.543330669403076,
+          "mean_gaussian_std": 0.7968924641609192,
+          "mean_probability_sample_outside_bounds": 0.9696465774969848,
+          "deterministic_saturation_fraction": 1.0
+        }
+      }
+    },
+    {
+      "checkpoint": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_1800000_steps.zip",
+      "status": "ok",
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "stop_reason": "requested_steps_completed",
+      "reset_command_m_s": 0.08,
+      "command_m_s": 0.05,
+      "max_tilt_deg": 7.451943147965211,
+      "critical_joint_saturation_fraction": 1.0,
+      "critical_joint_mean_clip_probability": 0.9903324683511926,
+      "per_joint": {
+        "L_turn": {
+          "mean_gaussian_mean": -1.2996832132339478,
+          "mean_gaussian_std": 1.2529975175857544,
+          "mean_probability_sample_outside_bounds": 0.6279380098638527,
+          "deterministic_saturation_fraction": 0.97
+        },
+        "L_abduct": {
+          "mean_gaussian_mean": -2.252422571182251,
+          "mean_gaussian_std": 1.3450660705566406,
+          "mean_probability_sample_outside_bounds": 0.8303804871184837,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_hip": {
+          "mean_gaussian_mean": 0.042237963527441025,
+          "mean_gaussian_std": 0.47092270851135254,
+          "mean_probability_sample_outside_bounds": 0.04431005074823414,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_shin": {
+          "mean_gaussian_mean": 4.101916313171387,
+          "mean_gaussian_std": 0.8433746099472046,
+          "mean_probability_sample_outside_bounds": 0.9994375021324906,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_tarsus": {
+          "mean_gaussian_mean": -3.5821332931518555,
+          "mean_gaussian_std": 0.877082884311676,
+          "mean_probability_sample_outside_bounds": 0.9956730588496404,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_turn": {
+          "mean_gaussian_mean": -1.060328483581543,
+          "mean_gaussian_std": 1.2150970697402954,
+          "mean_probability_sample_outside_bounds": 0.5652916541803716,
+          "deterministic_saturation_fraction": 0.84
+        },
+        "R_abduct": {
+          "mean_gaussian_mean": -1.9554505348205566,
+          "mean_gaussian_std": 1.1573611497879028,
+          "mean_probability_sample_outside_bounds": 0.8000118483392263,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_hip": {
+          "mean_gaussian_mean": 0.13955362141132355,
+          "mean_gaussian_std": 0.45398959517478943,
+          "mean_probability_sample_outside_bounds": 0.046141135042905373,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_shin": {
+          "mean_gaussian_mean": 3.1071813106536865,
+          "mean_gaussian_std": 0.9821120500564575,
+          "mean_probability_sample_outside_bounds": 0.9802006308004853,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_tarsus": {
+          "mean_gaussian_mean": -2.726861000061035,
+          "mean_gaussian_std": 0.7580778002738953,
+          "mean_probability_sample_outside_bounds": 0.9860186816221542,
+          "deterministic_saturation_fraction": 1.0
+        }
+      }
+    },
+    {
+      "checkpoint": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_2000000_steps.zip",
+      "status": "ok",
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "stop_reason": "requested_steps_completed",
+      "reset_command_m_s": 0.08,
+      "command_m_s": 0.05,
+      "max_tilt_deg": 10.361722496468348,
+      "critical_joint_saturation_fraction": 0.9975,
+      "critical_joint_mean_clip_probability": 0.9767961622013249,
+      "per_joint": {
+        "L_turn": {
+          "mean_gaussian_mean": -1.1915802955627441,
+          "mean_gaussian_std": 1.2558155059814453,
+          "mean_probability_sample_outside_bounds": 0.6017807297820982,
+          "deterministic_saturation_fraction": 0.89
+        },
+        "L_abduct": {
+          "mean_gaussian_mean": -1.77484130859375,
+          "mean_gaussian_std": 1.3721511363983154,
+          "mean_probability_sample_outside_bounds": 0.7347761238718313,
+          "deterministic_saturation_fraction": 0.98
+        },
+        "L_hip": {
+          "mean_gaussian_mean": 0.1994892954826355,
+          "mean_gaussian_std": 0.3927184045314789,
+          "mean_probability_sample_outside_bounds": 0.034921597325444136,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_shin": {
+          "mean_gaussian_mean": 4.286150932312012,
+          "mean_gaussian_std": 0.8772497773170471,
+          "mean_probability_sample_outside_bounds": 0.9993142006112753,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_tarsus": {
+          "mean_gaussian_mean": -3.381871223449707,
+          "mean_gaussian_std": 0.8737394213676453,
+          "mean_probability_sample_outside_bounds": 0.9706756749952988,
+          "deterministic_saturation_fraction": 0.99
+        },
+        "R_turn": {
+          "mean_gaussian_mean": -0.8676177859306335,
+          "mean_gaussian_std": 1.2792997360229492,
+          "mean_probability_sample_outside_bounds": 0.5331669470394873,
+          "deterministic_saturation_fraction": 0.23
+        },
+        "R_abduct": {
+          "mean_gaussian_mean": -1.241371512413025,
+          "mean_gaussian_std": 1.138782024383545,
+          "mean_probability_sample_outside_bounds": 0.6095684926810013,
+          "deterministic_saturation_fraction": 0.87
+        },
+        "R_hip": {
+          "mean_gaussian_mean": -0.06771448254585266,
+          "mean_gaussian_std": 0.3714921474456787,
+          "mean_probability_sample_outside_bounds": 0.014017059905774686,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_shin": {
+          "mean_gaussian_mean": 3.5150809288024902,
+          "mean_gaussian_std": 0.991997480392456,
+          "mean_probability_sample_outside_bounds": 0.9850028874780763,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_tarsus": {
+          "mean_gaussian_mean": -2.427626609802246,
+          "mean_gaussian_std": 0.7356693148612976,
+          "mean_probability_sample_outside_bounds": 0.9521918857206494,
+          "deterministic_saturation_fraction": 1.0
+        }
+      }
+    },
+    {
+      "checkpoint": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_4toe_final.zip",
+      "status": "skipped_or_failed",
+      "recorded_steps": 0,
+      "recorded_duration_s": 0.0,
+      "stop_reason": "not_started",
+      "error": "ValueError: Observation shape (31,), expected (52,)"
+    },
+    {
+      "checkpoint": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_reference_final.zip",
+      "status": "ok",
+      "recorded_steps": 100,
+      "recorded_duration_s": 2.0,
+      "stop_reason": "requested_steps_completed",
+      "reset_command_m_s": 0.08,
+      "command_m_s": 0.05,
+      "max_tilt_deg": 11.727946034962175,
+      "critical_joint_saturation_fraction": 0.9875,
+      "critical_joint_mean_clip_probability": 0.9643155201723611,
+      "per_joint": {
+        "L_turn": {
+          "mean_gaussian_mean": -1.1346663236618042,
+          "mean_gaussian_std": 1.2544020414352417,
+          "mean_probability_sample_outside_bounds": 0.5880854007398886,
+          "deterministic_saturation_fraction": 0.86
+        },
+        "L_abduct": {
+          "mean_gaussian_mean": -1.7670257091522217,
+          "mean_gaussian_std": 1.3701090812683105,
+          "mean_probability_sample_outside_bounds": 0.7335412347165848,
+          "deterministic_saturation_fraction": 0.94
+        },
+        "L_hip": {
+          "mean_gaussian_mean": 0.2180820107460022,
+          "mean_gaussian_std": 0.3911968171596527,
+          "mean_probability_sample_outside_bounds": 0.04024985102589685,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "L_shin": {
+          "mean_gaussian_mean": 4.2582173347473145,
+          "mean_gaussian_std": 0.8759554028511047,
+          "mean_probability_sample_outside_bounds": 0.9990038360437363,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "L_tarsus": {
+          "mean_gaussian_mean": -3.2172346115112305,
+          "mean_gaussian_std": 0.8730453252792358,
+          "mean_probability_sample_outside_bounds": 0.9477859502346054,
+          "deterministic_saturation_fraction": 0.96
+        },
+        "R_turn": {
+          "mean_gaussian_mean": -0.8711659908294678,
+          "mean_gaussian_std": 1.2837451696395874,
+          "mean_probability_sample_outside_bounds": 0.5349838374207929,
+          "deterministic_saturation_fraction": 0.28
+        },
+        "R_abduct": {
+          "mean_gaussian_mean": -1.21782648563385,
+          "mean_gaussian_std": 1.1404401063919067,
+          "mean_probability_sample_outside_bounds": 0.6033475005389074,
+          "deterministic_saturation_fraction": 0.87
+        },
+        "R_hip": {
+          "mean_gaussian_mean": -0.04453858360648155,
+          "mean_gaussian_std": 0.3702521026134491,
+          "mean_probability_sample_outside_bounds": 0.013999924179145543,
+          "deterministic_saturation_fraction": 0.0
+        },
+        "R_shin": {
+          "mean_gaussian_mean": 3.4604616165161133,
+          "mean_gaussian_std": 0.9922571778297424,
+          "mean_probability_sample_outside_bounds": 0.9813231740699456,
+          "deterministic_saturation_fraction": 1.0
+        },
+        "R_tarsus": {
+          "mean_gaussian_mean": -2.279041290283203,
+          "mean_gaussian_std": 0.7359548211097717,
+          "mean_probability_sample_outside_bounds": 0.929149120341157,
+          "deterministic_saturation_fraction": 0.99
+        }
+      }
+    }
+  ],
+  "safety": "Simulation only. No physical commands are sent. Low saturation alone does not establish stable walking."
+}

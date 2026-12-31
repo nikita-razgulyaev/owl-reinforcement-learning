@@ -1,0 +1,128 @@
+{
+  "model": "C:\\Users\\razgu\\Documents\\GitHub\\owl-reinforcement-learning\\project\\owl-reinforcement-learning-main\\runs\\owl_bird_fixed_track_2000000_steps.zip",
+  "command_m_s": 0.05,
+  "sampled_reset_command_m_s": 0.08,
+  "initial_observation_matches_play_sequence": true,
+  "gait_frequency_hz": 1.0,
+  "control_frequency_hz": 50.0,
+  "action_scale_rad": 0.5,
+  "action_smoothing_ema": 0.6,
+  "requested_steps": 100,
+  "recorded_steps": 100,
+  "recorded_duration_s": 2.0,
+  "stop_reason": "requested_steps_completed",
+  "action_indices_locked": [
+    0,
+    1,
+    5,
+    6
+  ],
+  "active_action_indices": [
+    2,
+    3,
+    4,
+    7,
+    8,
+    9
+  ],
+  "action_to_physical_servo": {
+    "2": 7,
+    "3": 8,
+    "4": 9,
+    "7": 11,
+    "8": 12,
+    "9": 13
+  },
+  "per_joint": {
+    "L_turn": {
+      "mean_of_gaussian_mean": -1.191580232977867,
+      "min_gaussian_mean": -1.4246162176132202,
+      "max_gaussian_mean": -0.7750817537307739,
+      "mean_gaussian_std": 1.2558157444000244,
+      "mean_probability_unclipped_sample_exceeds_action_bounds": 0.6017807307795741,
+      "deterministic_action_saturation_fraction": 0.89
+    },
+    "L_abduct": {
+      "mean_of_gaussian_mean": -1.7748412263393403,
+      "min_gaussian_mean": -2.147681474685669,
+      "max_gaussian_mean": -0.5073277354240417,
+      "mean_gaussian_std": 1.3721513748168945,
+      "mean_probability_unclipped_sample_exceeds_action_bounds": 0.7347761262087242,
+      "deterministic_action_saturation_fraction": 0.98
+    },
+    "L_hip": {
+      "mean_of_gaussian_mean": 0.19948928985744716,
+      "min_gaussian_mean": -0.15189622342586517,
+      "max_gaussian_mean": 0.5864946842193604,
+      "mean_gaussian_std": 0.3927183449268341,
+      "mean_probability_unclipped_sample_exceeds_action_bounds": 0.03492159927148694,
+      "deterministic_action_saturation_fraction": 0.0
+    },
+    "L_shin": {
+      "mean_of_gaussian_mean": 4.286150841712952,
+      "min_gaussian_mean": 2.7053277492523193,
+      "max_gaussian_mean": 4.740523338317871,
+      "mean_gaussian_std": 0.8772497177124023,
+      "mean_probability_unclipped_sample_exceeds_action_bounds": 0.9993142005337863,
+      "deterministic_action_saturation_fraction": 1.0
+    },
+    "L_tarsus": {
+      "mean_of_gaussian_mean": -3.3818715488910676,
+      "min_gaussian_mean": -4.052202224731445,
+      "max_gaussian_mean": -0.3530360460281372,
+      "mean_gaussian_std": 0.8737393617630005,
+      "mean_probability_unclipped_sample_exceeds_action_bounds": 0.9706756769000924,
+      "deterministic_action_saturation_fraction": 0.99
+    },
+    "R_turn": {
+      "mean_of_gaussian_mean": -0.8676177445054054,
+      "min_gaussian_mean": -1.2683781385421753,
+      "max_gaussian_mean": -0.45407554507255554,
+      "mean_gaussian_std": 1.2792998552322388,
+      "mean_probability_unclipped_sample_exceeds_action_bounds": 0.5331669397476339,
+      "deterministic_action_saturation_fraction": 0.23
+    },
+    "R_abduct": {
+      "mean_of_gaussian_mean": -1.2413714599609376,
+      "min_gaussian_mean": -1.5027984380722046,
+      "max_gaussian_mean": -0.5570029020309448,
+      "mean_gaussian_std": 1.138782024383545,
+      "mean_probability_unclipped_sample_exceeds_action_bounds": 0.6095684908811904,
+      "deterministic_action_saturation_fraction": 0.87
+    },
+    "R_hip": {
+      "mean_of_gaussian_mean": -0.06771448001265526,
+      "min_gaussian_mean": -0.2914509177207947,
+      "max_gaussian_mean": 0.37817829847335815,
+      "mean_gaussian_std": 0.3714922368526459,
+      "mean_probability_unclipped_sample_exceeds_action_bounds": 0.014017057440843264,
+      "deterministic_action_saturation_fraction": 0.0
+    },
+    "R_shin": {
+      "mean_of_gaussian_mean": 3.515080814361572,
+      "min_gaussian_mean": 1.8145747184753418,
+      "max_gaussian_mean": 3.941845417022705,
+      "mean_gaussian_std": 0.9919974207878113,
+      "mean_probability_unclipped_sample_exceeds_action_bounds": 0.9850028888308667,
+      "deterministic_action_saturation_fraction": 1.0
+    },
+    "R_tarsus": {
+      "mean_of_gaussian_mean": -2.4276263904571533,
+      "min_gaussian_mean": -3.321624994277954,
+      "max_gaussian_mean": -1.2913480997085571,
+      "mean_gaussian_std": 0.7356692552566528,
+      "mean_probability_unclipped_sample_exceeds_action_bounds": 0.9521918818763824,
+      "deterministic_action_saturation_fraction": 1.0
+    }
+  },
+  "files": {
+    "csv": "diagnostics_policy_005\\policy_distribution.csv",
+    "summary": "diagnostics_policy_005\\policy_distribution_summary.json"
+  },
+  "safety": "Simulation only. No physical commands are sent. Servo conversion K and real feedback are not inferred.",
+  "transfer_archive_relative_path": {
+    "csv": "experiments/diagnostics_policy_005/policy_distribution.csv",
+    "summary": "experiments/diagnostics_policy_005/policy_distribution_summary.json"
+  },
+  "note": "Source summary retained from the user-provided run. In that run, --output-dir diagnostics_policy_005 resolved relative to the shell working directory; the transfer archive stores the files under experiments/diagnostics_policy_005 for organization."
+}
